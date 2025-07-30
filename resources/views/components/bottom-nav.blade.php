@@ -132,6 +132,12 @@
         opacity: 0.4;
         pointer-events: none;
     }
+
+    @media (max-width: 640px) {
+    .nav-text {
+        display: inline !important;
+    }
+}
 </style>
 @endpush
 
@@ -164,7 +170,7 @@
                     <span class="nav-text text-xs font-medium uppercase tracking-wider">Home</span>
                 </a>
 
-                <!-- Forward -->
+                {{-- <!-- Forward -->
                 <a href="#"
                    id="forwardNav"
                    class="nav-item flex items-center justify-center gap-2 px-4 py-2 rounded-lg transition-all duration-300 text-white/50 pointer-events-none disabled"
@@ -174,7 +180,7 @@
                     <svg class="transition-transform hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
                     </svg>
-                </a>
+                </a> --}}
 
                 <!-- Info -->
                 <a href="#"
@@ -239,11 +245,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (backBtn) backBtn.click();
                 break;
                 
-            case 'ArrowRight':
-                e.preventDefault();
-                const nextBtn = document.getElementById('forwardNav');
-                if (nextBtn && !nextBtn.classList.contains('disabled')) nextBtn.click();
-                break;
+            // case 'ArrowRight':
+            //     e.preventDefault();
+            //     const nextBtn = document.getElementById('forwardNav');
+            //     if (nextBtn && !nextBtn.classList.contains('disabled')) nextBtn.click();
+            //     break;
                 
             case 'Home':
                 e.preventDefault();

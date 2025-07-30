@@ -911,7 +911,7 @@
             <div class="hero-section">
                 <!-- Studio Brand -->
                 <div class="studio-brand">
-                    Peace Picture Studio
+                    peacephotostudio
                 </div>
                 
                 <!-- Ultra Responsive Main Header -->
@@ -942,7 +942,7 @@
                             </p>
                         </div>
                         <div class="card-bottom">
-                            <button class="booking-btn-perfect" data-url="/prewed-details">
+                            <button class="booking-btn-perfect" data-url="/kategori/prewed">
                                 <span>Book Session</span>
                                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
@@ -1079,7 +1079,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const totalItems = singleCycleItems * totalRepetitions;
         
         // SLOW and SMOOTH animation
-        const baseSpeed = 2; // Very slow - 2 seconds per item
+        const baseSpeed = 5; // Very slow - 2 seconds per item
         const leftDuration = singleCycleItems * baseSpeed;
         const rightDuration = singleCycleItems * baseSpeed * 1.2; // Slightly different speed
         
@@ -1112,7 +1112,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Package URLs
     const packageUrls = {
-        'prewed': '/prewed-details',
+        'prewed': '/kategori/prewed',
         'group': '/group-details',
         'bsc': '/bsc-details'
     };
