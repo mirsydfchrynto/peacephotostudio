@@ -479,6 +479,39 @@
         border-radius: 1px;
     }
     
+    /* PACKAGE SELECTION NOTICE */
+    .package-notice {
+        background: linear-gradient(135deg, 
+            rgba(59, 130, 246, 0.15) 0%, 
+            rgba(59, 130, 246, 0.08) 100%);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: clamp(0.625rem, 1.2vw, 0.875rem);
+        padding: clamp(1rem, 2vw, 1.5rem);
+        margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+        color: #93c5fd;
+        font-size: clamp(0.8125rem, 1.4vw, 0.875rem);
+        text-align: center;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        transition: all 0.3s ease;
+    }
+    
+    .package-notice.hidden {
+        opacity: 0;
+        transform: translateY(-10px);
+        pointer-events: none;
+    }
+    
+    .package-notice svg {
+        width: 1.25rem;
+        height: 1.25rem;
+        flex-shrink: 0;
+    }
+    
     /* OPTIMIZED FORM GRID */
     .form-grid {
         display: grid;
@@ -554,9 +587,15 @@
         color: rgba(255, 255, 255, 0.3);
     }
     
-    /* CENTERED BACKGROUND SELECTION */
+    /* DYNAMIC BACKGROUND SELECTION */
     .background-section {
         margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+        transition: all 0.3s ease;
+    }
+    
+    .background-section.disabled {
+        opacity: 0.5;
+        pointer-events: none;
     }
     
     .background-title {
@@ -567,6 +606,28 @@
         text-align: center;
         position: relative;
         z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+    
+    .background-counter {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 1rem;
+        padding: 0.25rem 0.75rem;
+        font-size: clamp(0.75rem, 1.2vw, 0.8125rem);
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+    }
+    
+    .background-counter.warning {
+        background: rgba(239, 68, 68, 0.15);
+        border-color: rgba(239, 68, 68, 0.3);
+        color: #fca5a5;
     }
     
     .background-grid {
@@ -618,14 +679,14 @@
         transition: opacity 0.3s ease;
     }
     
-    .background-option:hover {
+    .background-option:hover:not(.disabled) {
         border-color: rgba(255, 255, 255, 0.4);
         background: rgba(255, 255, 255, 0.12);
         transform: translateY(-4px) scale(1.02);
         box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
     }
     
-    .background-option:hover::before {
+    .background-option:hover:not(.disabled)::before {
         opacity: 1;
     }
     
@@ -640,6 +701,31 @@
         opacity: 1;
     }
     
+    /* DISABLED BACKGROUND STATE */
+    .background-option.disabled {
+        opacity: 0.3;
+        cursor: not-allowed;
+        filter: grayscale(1);
+        transform: scale(0.95);
+    }
+    
+    .background-option.disabled::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .background-option.disabled::after {
+        content: '🔒';
+        font-size: 1.5rem;
+        color: rgba(255, 255, 255, 0.6);
+    }
+    
     .background-image {
         width: 100%;
         height: clamp(70px, 12vw, 85px);
@@ -650,7 +736,7 @@
         filter: brightness(0.9) contrast(1.1);
     }
     
-    .background-option:hover .background-image {
+    .background-option:hover:not(.disabled) .background-image {
         filter: brightness(1.1) contrast(1.2);
         transform: scale(1.05);
     }
@@ -668,7 +754,7 @@
         transition: color 0.3s ease;
     }
     
-    .background-option:hover .background-name,
+    .background-option:hover:not(.disabled) .background-name,
     .background-option.selected .background-name {
         color: white;
     }
@@ -1175,7 +1261,7 @@
             <!-- Package Cards Section -->
             <div class="packages-section">
                 <!-- Prewed I Package -->
-                <div class="package-card" data-package="prewed1" data-price="700000" tabindex="0" role="button" aria-label="Select Prewed I Package">
+                <div class="package-card" data-package="prewed1" data-price="700000" data-backgrounds="2" tabindex="0" role="button" aria-label="Select Prewed I Package">
                     <div class="package-header">
                         <h3 class="package-title font-dancing">Prewed I</h3>
                         <div class="package-price">IDR 700k</div>
@@ -1191,7 +1277,7 @@
                 </div>
                 
                 <!-- Prewed II Package -->
-                <div class="package-card" data-package="prewed2" data-price="1000000" tabindex="0" role="button" aria-label="Select Prewed II Package">
+                <div class="package-card" data-package="prewed2" data-price="1000000" data-backgrounds="3" tabindex="0" role="button" aria-label="Select Prewed II Package">
                     <div class="package-header">
                         <h3 class="package-title font-dancing">Prewed II</h3>
                         <div class="package-price">IDR 1000k</div>
@@ -1211,6 +1297,14 @@
         <!-- Booking Form Section -->
         <div class="booking-section">
             <h2 class="booking-title font-dancing">Book Your Dream Session</h2>
+            
+            <!-- Package Selection Notice -->
+            <div class="package-notice" id="packageNotice" role="alert" aria-live="polite">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span>Silakan pilih paket terlebih dahulu untuk melihat pilihan background yang tersedia</span>
+            </div>
             
             <div class="success-message" id="successMessage" role="alert" aria-live="polite">
                 <svg class="inline w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -1253,36 +1347,39 @@
                     </div>
                 </div>
                 
-                <!-- Background Selection -->
-                <div class="background-section">
-                    <div class="background-title">Pilih Background</div>
+                <!-- Dynamic Background Selection -->
+                <div class="background-section disabled" id="backgroundSection">
+                    <div class="background-title">
+                        <span>Pilih Background</span>
+                        <div class="background-counter" id="backgroundCounter">0/0 dipilih</div>
+                    </div>
                     <div class="background-grid" role="group" aria-label="Background selection">
-                        <div class="background-option" data-background="pure-white" data-name="Pure White" tabindex="0" role="button" aria-label="Select Pure White background">
+                        <div class="background-option disabled" data-background="pure-white" data-name="Pure White" tabindex="0" role="button" aria-label="Select Pure White background">
                             <img src="{{ asset('images/white.png') }}" alt="Pure White Studio Background" class="background-image" loading="lazy">
                             <div class="background-name">Pure White</div>
                         </div>
                         
-                        <div class="background-option" data-background="prewed" data-name="Prewed Classic" tabindex="0" role="button" aria-label="Select Prewed Classic background">
+                        <div class="background-option disabled" data-background="prewed" data-name="Prewed Classic" tabindex="0" role="button" aria-label="Select Prewed Classic background">
                             <img src="{{ asset('images/prewed.jpg') }}" alt="Prewed Classic Background" class="background-image" loading="lazy">
                             <div class="background-name">Prewed Classic</div>
                         </div>
                         
-                        <div class="background-option" data-background="family" data-name="Family Style" tabindex="0" role="button" aria-label="Select Family Style background">
+                        <div class="background-option disabled" data-background="family" data-name="Family Style" tabindex="0" role="button" aria-label="Select Family Style background">
                             <img src="{{ asset('images/family.jpg') }}" alt="Family Style Background" class="background-image" loading="lazy">
                             <div class="background-name">Family Style</div>
                         </div>
                         
-                        <div class="background-option" data-background="maternity" data-name="Maternity" tabindex="0" role="button" aria-label="Select Maternity background">
+                        <div class="background-option disabled" data-background="maternity" data-name="Maternity" tabindex="0" role="button" aria-label="Select Maternity background">
                             <img src="{{ asset('images/maternity.jpg') }}" alt="Maternity Background" class="background-image" loading="lazy">
                             <div class="background-name">Maternity</div>
                         </div>
                         
-                        <div class="background-option" data-background="graduation" data-name="Graduation" tabindex="0" role="button" aria-label="Select Graduation background">
+                        <div class="background-option disabled" data-background="graduation" data-name="Graduation" tabindex="0" role="button" aria-label="Select Graduation background">
                             <img src="{{ asset('images/wisuda.jpg') }}" alt="Graduation Background" class="background-image" loading="lazy">
                             <div class="background-name">Graduation</div>
                         </div>
                         
-                        <div class="background-option" data-background="baby" data-name="Baby Theme" tabindex="0" role="button" aria-label="Select Baby Theme background">
+                        <div class="background-option disabled" data-background="baby" data-name="Baby Theme" tabindex="0" role="button" aria-label="Select Baby Theme background">
                             <img src="{{ asset('images/bsc.jpg') }}" alt="Baby Theme Background" class="background-image" loading="lazy">
                             <div class="background-name">Baby Theme</div>
                         </div>
@@ -1451,6 +1548,18 @@ document.addEventListener('DOMContentLoaded', function() {
         '{{ asset("images/wisuda.jpg") }}'
     ];
     
+    // PERFECT DYNAMIC BACKGROUND SYSTEM
+    const packageBackgrounds = {
+        'prewed1': {
+            maxBackgrounds: 2,
+            availableBackgrounds: ['pure-white', 'prewed', 'family', 'maternity']
+        },
+        'prewed2': {
+            maxBackgrounds: 3,
+            availableBackgrounds: ['pure-white', 'prewed', 'family', 'maternity', 'graduation', 'baby']
+        }
+    };
+    
     // Advanced Gallery System with Performance Optimization
     function createPerfectSeamlessGallery() {
         const leftGallery = document.getElementById('leftGallery');
@@ -1514,6 +1623,7 @@ document.addEventListener('DOMContentLoaded', function() {
     let selectedExtras = [];
     let basePrice = 0;
     let isFormSubmitting = false;
+    let maxBackgrounds = 0;
     
     // DOM Elements with Error Handling
     const packageCards = document.querySelectorAll('.package-card');
@@ -1523,8 +1633,75 @@ document.addEventListener('DOMContentLoaded', function() {
     const bookingForm = document.getElementById('bookingForm');
     const submitBtn = document.getElementById('submitBtn');
     const successMessage = document.getElementById('successMessage');
+    const packageNotice = document.getElementById('packageNotice');
+    const backgroundSection = document.getElementById('backgroundSection');
+    const backgroundCounter = document.getElementById('backgroundCounter');
     
-    // Advanced Package Selection with Animations
+    // PERFECT DYNAMIC BACKGROUND SYSTEM
+    function updateBackgroundAvailability(packageId) {
+        const packageConfig = packageBackgrounds[packageId];
+        if (!packageConfig) return;
+        
+        maxBackgrounds = packageConfig.maxBackgrounds;
+        const availableBackgrounds = packageConfig.availableBackgrounds;
+        
+        // Enable background section
+        backgroundSection.classList.remove('disabled');
+        packageNotice.classList.add('hidden');
+        
+        // Update all background options
+        backgroundOptions.forEach(option => {
+            const backgroundId = option.dataset.background;
+            
+            if (availableBackgrounds.includes(backgroundId)) {
+                // Enable this background
+                option.classList.remove('disabled');
+                option.setAttribute('tabindex', '0');
+                option.setAttribute('aria-disabled', 'false');
+            } else {
+                // Disable this background
+                option.classList.add('disabled');
+                option.classList.remove('selected');
+                option.setAttribute('tabindex', '-1');
+                option.setAttribute('aria-disabled', 'true');
+                
+                // Remove from selected if it was selected
+                selectedBackgrounds = selectedBackgrounds.filter(bg => bg.id !== backgroundId);
+            }
+        });
+        
+        updateBackgroundCounter();
+        announceToScreenReader(`Paket ${selectedPackage.name} dipilih. Maksimal ${maxBackgrounds} background dapat dipilih.`);
+    }
+    
+    function updateBackgroundCounter() {
+        const selectedCount = selectedBackgrounds.length;
+        backgroundCounter.textContent = `${selectedCount}/${maxBackgrounds} dipilih`;
+        
+        if (selectedCount >= maxBackgrounds) {
+            backgroundCounter.classList.add('warning');
+            
+            // Disable unselected backgrounds when limit reached
+            backgroundOptions.forEach(option => {
+                if (!option.classList.contains('selected') && !option.classList.contains('disabled')) {
+                    option.style.opacity = '0.3';
+                    option.style.pointerEvents = 'none';
+                }
+            });
+        } else {
+            backgroundCounter.classList.remove('warning');
+            
+            // Re-enable available backgrounds
+            backgroundOptions.forEach(option => {
+                if (!option.classList.contains('disabled')) {
+                    option.style.opacity = '';
+                    option.style.pointerEvents = '';
+                }
+            });
+        }
+    }
+    
+    // Advanced Package Selection with Dynamic Backgrounds
     packageCards.forEach((card, index) => {
         card.addEventListener('click', handlePackageSelection);
         card.addEventListener('keydown', (e) => {
@@ -1552,10 +1729,21 @@ document.addEventListener('DOMContentLoaded', function() {
         selectedPackage = {
             id: this.dataset.package,
             name: this.querySelector('.package-title').textContent,
-            price: parseInt(this.dataset.price)
+            price: parseInt(this.dataset.price),
+            maxBackgrounds: parseInt(this.dataset.backgrounds)
         };
         
         basePrice = selectedPackage.price;
+        
+        // Clear previous background selections
+        selectedBackgrounds = [];
+        backgroundOptions.forEach(option => {
+            option.classList.remove('selected');
+            option.setAttribute('aria-selected', 'false');
+        });
+        
+        // Update background availability based on selected package
+        updateBackgroundAvailability(selectedPackage.id);
         updateTotalPrice();
         
         // Haptic feedback for mobile
@@ -1567,7 +1755,7 @@ document.addEventListener('DOMContentLoaded', function() {
         announceToScreenReader(`Selected ${selectedPackage.name} package for ${formatPrice(selectedPackage.price)}`);
     }
     
-    // Advanced Background Selection with Multi-select Logic
+    // Advanced Background Selection with Package Validation
     backgroundOptions.forEach((option, index) => {
         option.addEventListener('click', handleBackgroundSelection);
         option.addEventListener('keydown', (e) => {
@@ -1582,6 +1770,12 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     function handleBackgroundSelection() {
+        // Check if background is disabled
+        if (this.classList.contains('disabled')) {
+            showNotification('Background ini tidak tersedia untuk paket yang dipilih', 'error');
+            return;
+        }
+        
         const isSelected = this.classList.contains('selected');
         const backgroundId = this.dataset.background;
         const backgroundName = this.dataset.name;
@@ -1593,6 +1787,12 @@ document.addEventListener('DOMContentLoaded', function() {
             selectedBackgrounds = selectedBackgrounds.filter(bg => bg.id !== backgroundId);
             announceToScreenReader(`Removed ${backgroundName} background`);
         } else {
+            // Check if we can add more backgrounds
+            if (selectedBackgrounds.length >= maxBackgrounds) {
+                showNotification(`Maksimal ${maxBackgrounds} background untuk paket ini`, 'warning');
+                return;
+            }
+            
             // Add selection
             this.classList.add('selected');
             this.setAttribute('aria-selected', 'true');
@@ -1602,6 +1802,8 @@ document.addEventListener('DOMContentLoaded', function() {
             });
             announceToScreenReader(`Selected ${backgroundName} background`);
         }
+        
+        updateBackgroundCounter();
         
         // Haptic feedback
         if (navigator.vibrate) {
@@ -1722,6 +1924,13 @@ document.addEventListener('DOMContentLoaded', function() {
             return;
         }
         
+        // Validate background selection
+        if (selectedBackgrounds.length === 0) {
+            showNotification('Silakan pilih minimal 1 background', 'error');
+            backgroundSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+        
         // Validate form fields
         let hasErrors = false;
         formInputs.forEach(input => {
@@ -1805,7 +2014,7 @@ document.addEventListener('DOMContentLoaded', function() {
 📱 *WhatsApp:* ${formData.get('phone')}
 
 📦 *Paket:* ${selectedPackage.name} - ${formatPrice(basePrice)}
-🎨 *Background:* ${backgroundNames}
+🎨 *Background:* ${backgroundNames} (${selectedBackgrounds.length}/${maxBackgrounds})
 
 📅 *Tanggal:* ${formData.get('date')}
 ⏰ *Waktu:* ${timeNames[formData.get('time')]}
@@ -1840,8 +2049,10 @@ Terima kasih telah memilih Peace Picture Studio! Kami akan segera menghubungi An
                 c.setAttribute('aria-selected', 'false');
             });
             backgroundOptions.forEach(o => {
-                o.classList.remove('selected');
+                o.classList.remove('selected', 'disabled');
                 o.setAttribute('aria-selected', 'false');
+                o.style.opacity = '';
+                o.style.pointerEvents = '';
             });
             extraCheckboxes.forEach(c => c.checked = false);
             
@@ -1849,6 +2060,14 @@ Terima kasih telah memilih Peace Picture Studio! Kami akan segera menghubungi An
             selectedBackgrounds = [];
             selectedExtras = [];
             basePrice = 0;
+            maxBackgrounds = 0;
+            
+            // Reset background section
+            backgroundSection.classList.add('disabled');
+            packageNotice.classList.remove('hidden');
+            backgroundCounter.textContent = '0/0 dipilih';
+            backgroundCounter.classList.remove('warning');
+            
             updateTotalPrice();
         }, 3000);
     }
@@ -1879,17 +2098,26 @@ Terima kasih telah memilih Peace Picture Studio! Kami akan segera menghubungi An
         const notification = document.createElement('div');
         notification.className = `notification notification-${type}`;
         notification.textContent = message;
+        
+        const bgColor = {
+            'error': 'rgba(239, 68, 68, 0.9)',
+            'warning': 'rgba(245, 158, 11, 0.9)',
+            'info': 'rgba(59, 130, 246, 0.9)'
+        };
+        
         notification.style.cssText = `
             position: fixed;
             top: 2rem;
             right: 2rem;
-            background: ${type === 'error' ? 'rgba(239, 68, 68, 0.9)' : 'rgba(59, 130, 246, 0.9)'};
+            background: ${bgColor[type] || bgColor.info};
             color: white;
             padding: 1rem 1.5rem;
             border-radius: 0.75rem;
             backdrop-filter: blur(10px);
             z-index: 1000;
             animation: slideInRight 0.3s ease-out;
+            font-weight: 500;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
         `;
         
         document.body.appendChild(notification);
@@ -2026,7 +2254,7 @@ Terima kasih telah memilih Peace Picture Studio! Kami akan segera menghubungi An
     `;
     document.head.appendChild(style);
     
-    console.log('🎉 Pre-Wedding Booking System Initialized Successfully!');
+    console.log('🎉 Perfect Dynamic Background System Initialized Successfully!');
 });
 </script>
 @endpush
