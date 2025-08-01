@@ -37,7 +37,7 @@
         /* Bigger Professional Logo - Always Visible */
         .brand-logo-fixed {
             position: fixed;
-            top: 2rem;
+            top: 2.5rem;
             left: 50%;
             transform: translateX(-50%);
             z-index: 50;
@@ -280,8 +280,7 @@
         <!-- Bigger Professional Logo - Always Visible -->
         <div class="brand-logo-fixed">
             <img src="{{ asset('images/white.png') }}" alt="Peace Picture Studio"
-                class="w-40 sm:w-44 md:w-52 lg:w-60 xl:w-72 object-contain transform scale-110">
-
+                class="w-45 sm:w-49 md:w-57 lg:w-65 xl:w-77 object-contain transform scale-110">
         </div>
 
         <!-- Fullscreen Hero Carousel -->

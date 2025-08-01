@@ -1,14 +1,14 @@
 @extends('layouts.app')
-
 @section('title', 'Pre-Wedding Session - Peace Picture Studio')
 
 @push('styles')
 <style>
     /* Import Dancing Script Font */
-    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
-    
-    /* Base Styles */
-    html, body {
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+    /* Base Styles - Clean & Optimized */
+    html,
+    body {
         height: 100%;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         -webkit-font-smoothing: antialiased;
@@ -18,12 +18,13 @@
         background: #000;
         margin: 0;
         padding: 0;
+        scroll-behavior: smooth;
     }
-    
+
     .font-dancing {
         font-family: 'Dancing Script', cursive;
     }
-    
+
     /* Main Container */
     .main-container {
         min-height: 100vh;
@@ -31,163 +32,35 @@
         padding-bottom: 5rem;
         overflow: visible;
     }
-    
-    /* Cinematic Background */
+
+    /* Clean Professional Background */
     .cinematic-bg {
-        background-position: center;
+        background-image: url('{{ asset("images/prewed/3.jpg") }}');
+        background-position: center center;
         background-size: cover;
-        position: fixed;
+        background-repeat: no-repeat;
+        position: absolute;
         inset: 0;
         z-index: 0;
-        filter: brightness(0.7) contrast(1.1);
+        filter: brightness(0.5) contrast(1.1);
     }
-    
+
+    /* Clean Dark Overlay */
     .cinematic-overlay {
         background: linear-gradient(135deg,
-            rgba(0, 0, 0, 0.90) 0%,
-            rgba(0, 0, 0, 0.82) 25%,
-            rgba(0, 0, 0, 0.75) 50%,
-            rgba(0, 0, 0, 0.82) 75%,
-            rgba(0, 0, 0, 0.90) 100%);
+                rgba(0, 0, 0, 0.8) 0%,
+                rgba(0, 0, 0, 0.6) 50%,
+                rgba(0, 0, 0, 0.8) 100%);
         position: absolute;
         inset: 0;
         z-index: 1;
     }
-    
-    .cinematic-vignette {
-        background: radial-gradient(ellipse at center,
-            rgba(0, 0, 0, 0.1) 0%,
-            rgba(0, 0, 0, 0.4) 50%,
-            rgba(0, 0, 0, 0.8) 100%);
-        position: absolute;
-        inset: 0;
-        z-index: 2;
-    }
-    
-    /* Side Galleries */
-    .side-panel {
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        width: 7rem;
-        background: rgba(0, 0, 0, 0.12);
-        backdrop-filter: blur(15px) saturate(1.2);
-        -webkit-backdrop-filter: blur(15px) saturate(1.2);
-        z-index: 3;
-        display: none;
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        transition: all 0.3s ease;
-    }
-    
-    @media (min-width: 1280px) {
-        .side-panel {
-            display: block;
-        }
-        .main-content {
-            margin-left: 7rem;
-            margin-right: 7rem;
-        }
-    }
-    
-    @media (min-width: 1440px) {
-        .side-panel {
-            width: 8rem;
-        }
-        .main-content {
-            margin-left: 8rem;
-            margin-right: 8rem;
-        }
-    }
-    
-    @media (min-width: 1920px) {
-        .side-panel {
-            width: 9rem;
-        }
-        .main-content {
-            margin-left: 9rem;
-            margin-right: 9rem;
-        }
-    }
-    
-    /* Gallery System */
-    .gallery-container {
-        height: 100%;
-        overflow: hidden;
-        position: relative;
-        mask: linear-gradient(180deg, 
-            transparent 0%, 
-            black 10%, 
-            black 90%, 
-            transparent 100%);
-        -webkit-mask: linear-gradient(180deg, 
-            transparent 0%, 
-            black 10%, 
-            black 90%, 
-            transparent 100%);
-    }
-    
-    .gallery-scroll {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        padding: 2rem 0.75rem;
-        will-change: transform;
-        position: absolute;
-        width: 100%;
-        animation-fill-mode: none;
-        animation-iteration-count: infinite;
-        animation-timing-function: linear;
-    }
-    
-    .gallery-scroll.up {
-        animation: scrollUpSeamless var(--scroll-duration, 45s) linear infinite;
-    }
-    
-    .gallery-scroll.down {
-        animation: scrollDownSeamless var(--scroll-duration, 55s) linear infinite;
-    }
-    
-    .gallery-scroll:hover {
-        animation-play-state: paused;
-    }
-    
-    .gallery-item {
-        flex-shrink: 0;
-        padding: 0.25rem;
-        transform: translateZ(0);
-    }
-    
-    .gallery-item img {
-        width: 100%;
-        height: 4.5rem;
-        object-fit: cover;
-        border-radius: 0.75rem;
-        opacity: 0.35;
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        filter: grayscale(0.3) brightness(0.9);
-    }
-    
-    @media (min-width: 1440px) {
-        .gallery-item img {
-            height: 5rem;
-        }
-    }
-    
-    .gallery-item:hover img {
-        opacity: 0.8;
-        transform: scale(1.05);
-        border-color: rgba(255, 255, 255, 0.25);
-        filter: grayscale(0) brightness(1.1);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
-    }
-    
-    /* PERFECT CENTERED CONTENT LAYOUT */
+
+    /* Content Wrapper - Clean */
     .content-wrapper {
         position: relative;
         z-index: 20;
-        padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem) clamp(5rem, 6vw, 6rem);
+        padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 2vw, 1.5rem) clamp(5rem, 6vw, 6rem);
         min-height: 100vh;
         overflow: visible;
         display: flex;
@@ -195,199 +68,195 @@
         align-items: center;
         max-width: 100vw;
     }
-    
-    /* OPTIMIZED HERO SECTION */
+
+    /* Hero Section - Elegant */
     .hero-section {
         text-align: center;
-        margin-bottom: clamp(2rem, 4vw, 3rem);
+        margin-bottom: clamp(3rem, 5vw, 4rem);
         position: relative;
         z-index: 10;
         width: 100%;
         max-width: 900px;
-        padding: 0 clamp(1rem, 2vw, 1.5rem);
+        padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2rem);
+        animation: fadeInUp 0.8s ease-out;
     }
-    
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
     .studio-brand {
         font-size: clamp(0.75rem, 1.2vw, 0.875rem);
         font-weight: 300;
-        letter-spacing: 0.3em;
+        letter-spacing: 0.4em;
         text-transform: uppercase;
-        color: rgba(255, 255, 255, 0.7);
+        color: rgba(255, 255, 255, 0.9);
         margin-bottom: clamp(1rem, 2vw, 1.5rem);
-        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     }
-    
+
+    /* Clean Typography */
     .hero-title {
-        font-size: clamp(2.5rem, 7vw, 4.5rem);
-        line-height: 0.95;
-        background: linear-gradient(135deg, #ffffff 0%, #f8fafc 40%, #e2e8f0 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
+        font-size: clamp(2.8rem, 8vw, 5rem);
+        line-height: 0.9;
+        color: white;
         font-weight: 400;
-        margin-bottom: clamp(1rem, 2vw, 1.5rem);
-        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.8));
+        margin-bottom: clamp(1.5rem, 3vw, 2rem);
+        text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
     }
-    
+
     .hero-description {
-        font-size: clamp(0.875rem, 1.4vw, 1rem);
-        line-height: 1.7;
-        color: rgba(255, 255, 255, 0.8);
+        font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.95);
         font-weight: 300;
-        max-width: 42rem;
+        max-width: 45rem;
         margin: 0 auto;
-        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
     }
-    
-    /* PERFECT CENTERED MAIN GRID */
+
+    /* Content Grid */
     .content-grid {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: clamp(1.5rem, 3vw, 2.5rem);
+        gap: clamp(2.5rem, 4vw, 3.5rem);
         width: 100%;
-        max-width: 850px;
+        max-width: 900px;
         margin: 0 auto;
         position: relative;
         padding: 0 clamp(1rem, 2vw, 1.5rem);
     }
-    
-    @media (min-width: 1024px) {
-        .content-grid {
-            max-width: 950px;
-        }
-    }
-    
-    /* CENTERED PRICING SECTION */
+
+    /* Pricing Image - Clean */
     .pricing-section {
         display: flex;
         justify-content: center;
         align-items: center;
         width: 100%;
-        margin-bottom: clamp(1rem, 2vw, 1.5rem);
-        position: relative;
+        margin-bottom: clamp(2rem, 3vw, 2.5rem);
     }
-    
+
     .pricing-image {
         max-width: 100%;
         width: 100%;
-        max-width: clamp(320px, 50vw, 420px);
+        max-width: clamp(350px, 55vw, 450px);
         height: auto;
-        border-radius: clamp(1rem, 2vw, 1.5rem);
-        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-        border: 2px solid rgba(255, 255, 255, 0.12);
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        transform: translateZ(0);
+        border-radius: clamp(1.2rem, 2.5vw, 1.8rem);
+        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.7);
+        border: 2px solid rgba(255, 255, 255, 0.20);
+        transition: transform 0.3s ease;
     }
-    
+
     .pricing-image:hover {
-        transform: translateY(-8px) scale(1.02);
-        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-        border-color: rgba(255, 255, 255, 0.25);
+        transform: translateY(-4px) scale(1.01);
     }
-    
-    /* CENTERED PACKAGE CARDS */
-    .packages-section {
+
+    /* Package Cards - Deep Red Theme */
+    .package-section {
         display: flex;
         flex-direction: column;
-        gap: clamp(1.25rem, 2.5vw, 1.75rem);
+        gap: clamp(2rem, 3vw, 2.5rem);
         width: 100%;
-        max-width: 600px;
+        max-width: 850px;
         align-items: center;
     }
-    
+
     @media (min-width: 768px) {
-        .packages-section {
+        .package-section {
             flex-direction: row;
-            gap: clamp(1.5rem, 3vw, 2rem);
+            gap: clamp(2.5rem, 5vw, 3.5rem);
             justify-content: center;
         }
     }
-    
+
     .package-card {
-        background: rgba(255, 255, 255, 0.08);
-        border: 2px solid rgba(255, 255, 255, 0.15);
-        border-radius: clamp(0.875rem, 1.5vw, 1.25rem);
-        padding: clamp(1.25rem, 2.5vw, 1.75rem);
-        backdrop-filter: blur(20px) saturate(1.2);
-        -webkit-backdrop-filter: blur(20px) saturate(1.2);
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: rgba(255, 255, 255, 0.12);
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        border-radius: clamp(1rem, 2vw, 1.5rem);
+        padding: clamp(1.8rem, 3vw, 2.5rem);
+        backdrop-filter: blur(30px);
+        transition: all 0.3s ease;
         cursor: pointer;
         position: relative;
         overflow: hidden;
-        transform: translateZ(0);
         width: 100%;
-        max-width: 280px;
+        max-width: 380px;
         flex: 1;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
     }
-    
-    .package-card::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(135deg,
-            rgba(255, 255, 255, 0.1) 0%,
-            transparent 50%,
-            rgba(255, 255, 255, 0.05) 100%);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    }
-    
+
     .package-card:hover {
-        border-color: rgba(255, 255, 255, 0.35);
-        background: rgba(255, 255, 255, 0.12);
-        transform: translateY(-4px) scale(1.02);
-        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
-    }
-    
-    .package-card:hover::before {
-        opacity: 1;
-    }
-    
-    .package-card.selected {
-        border-color: rgba(255, 255, 255, 0.6);
+        border-color: rgba(255, 255, 255, 0.5);
         background: rgba(255, 255, 255, 0.18);
+        transform: translateY(-4px) scale(1.02);
+    }
+
+    .package-card.selected {
+        border-color: rgba(220, 38, 38, 0.8);
+        background: rgba(220, 38, 38, 0.15);
         transform: translateY(-6px) scale(1.03);
-        box-shadow: 0 20px 60px rgba(255, 255, 255, 0.1);
+        box-shadow: 0 35px 100px rgba(220, 38, 38, 0.4);
     }
-    
-    .package-card.selected::before {
+
+    /* Deep Red Selection Checkmark */
+    .package-card::after {
+        content: '✓';
+        position: absolute;
+        top: 1.2rem;
+        right: 1.2rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1.1rem;
+        opacity: 0;
+        transform: scale(0);
+        transition: all 0.4s ease;
+        box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+        z-index: 15;
+    }
+
+    .package-card.selected::after {
         opacity: 1;
+        transform: scale(1);
     }
-    
+
+    /* Package Card Content */
     .package-header {
         text-align: center;
-        margin-bottom: clamp(1rem, 2vw, 1.5rem);
+        margin-bottom: clamp(1.2rem, 2.5vw, 1.8rem);
         position: relative;
         z-index: 10;
     }
-    
+
     .package-title {
-        font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+        font-size: clamp(1.4rem, 2.5vw, 1.7rem);
         font-weight: 600;
         color: white;
-        margin-bottom: 0.5rem;
-        transition: all 0.3s ease;
+        margin-bottom: 0.6rem;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
     }
-    
-    .package-card:hover .package-title {
-        color: #ffffff;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-        transform: scale(1.05);
-    }
-    
+
     .package-price {
-        font-size: clamp(1.125rem, 1.8vw, 1.25rem);
+        font-size: clamp(1.2rem, 2vw, 1.4rem);
         font-weight: 700;
-        color: rgba(255, 255, 255, 0.9);
-        transition: all 0.3s ease;
+        color: rgba(255, 255, 255, 0.95);
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
     }
-    
-    .package-card:hover .package-price {
-        color: white;
-        transform: scale(1.05);
-    }
-    
+
     .package-features {
         list-style: none;
         padding: 0;
@@ -395,826 +264,1151 @@
         position: relative;
         z-index: 10;
     }
-    
+
     .package-features li {
-        font-size: clamp(0.75rem, 1.4vw, 0.875rem);
-        color: rgba(255, 255, 255, 0.8);
-        margin-bottom: 0.75rem;
+        font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 0.9rem;
         display: flex;
         align-items: center;
-        gap: 0.75rem;
-        transition: all 0.3s ease;
-        transform: translateX(0);
+        gap: 0.9rem;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
     }
-    
-    .package-card:hover .package-features li {
-        color: rgba(255, 255, 255, 0.95);
-        transform: translateX(4px);
-    }
-    
+
     .package-features li::before {
         content: '♥';
-        color: rgba(255, 255, 255, 0.6);
-        font-size: 0.75rem;
+        color: rgba(220, 38, 38, 0.9);
+        font-size: 0.8rem;
         font-weight: bold;
-        transition: all 0.3s ease;
-        transform: scale(1);
     }
-    
-    .package-card:hover .package-features li::before {
-        color: rgba(255, 255, 255, 0.9);
-        transform: scale(1.2);
-    }
-    
-    /* PERFECTLY CENTERED BOOKING FORM */
+
+    /* Booking Form - Clean */
     .booking-section {
         width: 100%;
-        max-width: 850px;
-        background: rgba(255, 255, 255, 0.08);
-        border: 2px solid rgba(255, 255, 255, 0.15);
-        border-radius: clamp(1.25rem, 2vw, 1.75rem);
-        padding: clamp(1.75rem, 3.5vw, 2.5rem);
-        backdrop-filter: blur(25px) saturate(1.3);
-        -webkit-backdrop-filter: blur(25px) saturate(1.3);
-        margin-top: clamp(2rem, 4vw, 3rem);
+        max-width: 900px;
+        background: rgba(255, 255, 255, 0.12);
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        border-radius: clamp(1.5rem, 2.5vw, 2rem);
+        padding: clamp(2.5rem, 4vw, 3.5rem);
+        backdrop-filter: blur(35px);
+        margin-top: clamp(3rem, 5vw, 4rem);
         position: relative;
         overflow: hidden;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.6);
     }
-    
-    .booking-section::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 1px;
-        background: linear-gradient(90deg,
-            transparent,
-            rgba(255, 255, 255, 0.3),
-            transparent);
-    }
-    
+
     .booking-title {
-        font-size: clamp(1.5rem, 3vw, 2rem);
+        font-size: clamp(1.8rem, 3.5vw, 2.3rem);
         font-weight: 600;
         color: white;
         text-align: center;
-        margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+        margin-bottom: clamp(2.5rem, 4vw, 3rem);
         position: relative;
         z-index: 10;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
     }
-    
-    .booking-title::after {
-        content: '';
-        position: absolute;
-        bottom: -0.75rem;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 4rem;
-        height: 2px;
-        background: linear-gradient(90deg, 
-            transparent, 
-            rgba(255, 255, 255, 0.6), 
-            transparent);
-        border-radius: 1px;
-    }
-    
-    /* PACKAGE SELECTION NOTICE */
+
+    /* Package Notice */
     .package-notice {
-        background: linear-gradient(135deg, 
-            rgba(59, 130, 246, 0.15) 0%, 
-            rgba(59, 130, 246, 0.08) 100%);
-        border: 1px solid rgba(59, 130, 246, 0.3);
-        border-radius: clamp(0.625rem, 1.2vw, 0.875rem);
-        padding: clamp(1rem, 2vw, 1.5rem);
-        margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+        background: linear-gradient(135deg,
+                rgba(59, 130, 246, 0.18) 0%,
+                rgba(59, 130, 246, 0.10) 100%);
+        border: 1px solid rgba(59, 130, 246, 0.4);
+        border-radius: clamp(0.6rem, 1.2vw, 0.9rem);
+        padding: clamp(1rem, 2vw, 1.3rem);
+        margin-bottom: clamp(1.5rem, 3vw, 2rem);
         color: #93c5fd;
-        font-size: clamp(0.8125rem, 1.4vw, 0.875rem);
+        font-size: clamp(0.8rem, 1.3vw, 0.9rem);
         text-align: center;
-        backdrop-filter: blur(15px);
-        box-shadow: 0 8px 32px rgba(59, 130, 246, 0.1);
+        backdrop-filter: blur(25px);
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.75rem;
+        gap: 0.6rem;
         transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(59, 130, 246, 0.15);
+        position: relative;
+        z-index: 10;
     }
-    
+
     .package-notice.hidden {
-        opacity: 0;
-        transform: translateY(-10px);
-        pointer-events: none;
+        display: none;
     }
-    
-    .package-notice svg {
-        width: 1.25rem;
-        height: 1.25rem;
-        flex-shrink: 0;
-    }
-    
-    /* OPTIMIZED FORM GRID */
+
+    /* Form Elements */
     .form-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: clamp(1.25rem, 2.5vw, 1.75rem);
-        margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+        gap: clamp(1.5rem, 3vw, 2rem);
+        margin-bottom: clamp(2rem, 4vw, 2.8rem);
+        position: relative;
+        z-index: 10;
     }
-    
+
     @media (min-width: 640px) {
         .form-grid {
             grid-template-columns: 1fr 1fr;
-            gap: clamp(1.5rem, 3vw, 2rem);
+            gap: clamp(1.8rem, 3.5vw, 2.3rem);
         }
-        
         .form-group.full-width {
             grid-column: 1 / -1;
         }
     }
-    
+
     .form-group {
         display: flex;
         flex-direction: column;
         position: relative;
     }
-    
+
     .form-label {
-        font-size: clamp(0.8125rem, 1.4vw, 0.875rem);
+        font-size: clamp(0.85rem, 1.5vw, 0.95rem);
         font-weight: 500;
-        color: rgba(255, 255, 255, 0.9);
-        margin-bottom: 0.75rem;
-        transition: color 0.3s ease;
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: 0.9rem;
         position: relative;
         z-index: 10;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
     }
-    
-    .form-group:focus-within .form-label {
-        color: white;
-    }
-    
-    .form-input, .form-select {
-        padding: clamp(0.75rem, 1.8vw, 1rem) clamp(1rem, 2vw, 1.25rem);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        border-radius: clamp(0.5rem, 1vw, 0.75rem);
-        background: rgba(255, 255, 255, 0.08);
-        font-size: clamp(0.8125rem, 1.4vw, 0.875rem);
-        color: white;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        backdrop-filter: blur(10px);
-        font-family: inherit;
-        position: relative;
-        z-index: 10;
-    }
-    
-    .form-input:focus, .form-select:focus {
-        outline: none;
-        border-color: rgba(255, 255, 255, 0.6);
+
+    /* Clean Input Styling */
+    .form-input,
+    .form-select {
+        padding: clamp(0.9rem, 2vw, 1.2rem) clamp(1.2rem, 2.5vw, 1.5rem);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: clamp(0.6rem, 1.2vw, 0.9rem);
         background: rgba(255, 255, 255, 0.15);
-        transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-    }
-    
-    .form-input:hover, .form-select:hover {
-        border-color: rgba(255, 255, 255, 0.4);
-        background: rgba(255, 255, 255, 0.12);
-    }
-    
-    .form-input::placeholder {
-        color: rgba(255, 255, 255, 0.5);
-        transition: color 0.3s ease;
-    }
-    
-    .form-input:focus::placeholder {
-        color: rgba(255, 255, 255, 0.3);
-    }
-    
-    /* DYNAMIC BACKGROUND SELECTION */
-    .background-section {
-        margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
+        font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+        color: white;
         transition: all 0.3s ease;
+        backdrop-filter: blur(25px);
+        font-family: inherit;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
     }
-    
+
+    .form-select {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 1rem center;
+        background-repeat: no-repeat;
+        background-size: 1.5em 1.5em;
+        padding-right: 3rem;
+    }
+
+    .form-select option {
+        background: rgba(0, 0, 0, 0.95);
+        color: white;
+        padding: 0.8rem;
+        border: none;
+    }
+
+    .form-input:focus,
+    .form-select:focus {
+        outline: none;
+        border-color: rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .form-input::placeholder {
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Background Selection - Deep Red Theme */
+    .background-section {
+        margin-bottom: clamp(2rem, 4vw, 2.8rem);
+        transition: all 0.3s ease;
+        padding: clamp(1.3rem, 2.5vw, 1.8rem);
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: clamp(0.9rem, 1.8vw, 1.3rem);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        position: relative;
+        z-index: 10;
+    }
+
     .background-section.disabled {
         opacity: 0.5;
         pointer-events: none;
     }
-    
+
     .background-title {
-        font-size: clamp(0.9375rem, 1.6vw, 1rem);
+        font-size: clamp(1rem, 1.8vw, 1.15rem);
         font-weight: 500;
-        color: rgba(255, 255, 255, 0.9);
-        margin-bottom: clamp(1rem, 2vw, 1.5rem);
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: clamp(1.3rem, 2.5vw, 1.8rem);
         text-align: center;
-        position: relative;
-        z-index: 10;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 0.75rem;
+        gap: 0.9rem;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
     }
-    
+
     .background-counter {
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 1rem;
-        padding: 0.25rem 0.75rem;
-        font-size: clamp(0.75rem, 1.2vw, 0.8125rem);
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.30);
+        border-radius: 1.2rem;
+        padding: 0.4rem 1rem;
+        font-size: clamp(0.8rem, 1.3vw, 0.9rem);
         font-weight: 600;
-        color: rgba(255, 255, 255, 0.8);
-        backdrop-filter: blur(10px);
+        color: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(25px);
         transition: all 0.3s ease;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     }
-    
+
     .background-counter.warning {
-        background: rgba(239, 68, 68, 0.15);
-        border-color: rgba(239, 68, 68, 0.3);
+        background: rgba(220, 38, 38, 0.25);
+        border-color: rgba(220, 38, 38, 0.5);
         color: #fca5a5;
     }
-    
+
     .background-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-        gap: clamp(0.875rem, 1.8vw, 1.25rem);
-        margin-bottom: clamp(1rem, 2vw, 1.5rem);
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: clamp(1rem, 2vw, 1.3rem);
+        margin-bottom: clamp(1.3rem, 2.5vw, 1.8rem);
         justify-items: center;
-        max-width: 700px;
+        max-width: 650px;
         margin-left: auto;
         margin-right: auto;
     }
-    
+
     @media (min-width: 640px) {
         .background-grid {
             grid-template-columns: repeat(3, 1fr);
         }
     }
-    
-    @media (min-width: 1024px) {
-        .background-grid {
-            grid-template-columns: repeat(6, 1fr);
-        }
-    }
-    
+
+    /* Enhanced Background Selection Animations - Deep Red */
     .background-option {
-        background: rgba(255, 255, 255, 0.08);
-        border: 2px solid rgba(255, 255, 255, 0.15);
-        border-radius: clamp(0.625rem, 1.2vw, 0.875rem);
-        padding: clamp(0.625rem, 1.2vw, 0.875rem);
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        text-align: center;
         position: relative;
         overflow: hidden;
-        transform: translateZ(0);
-        width: 100%;
-        max-width: 130px;
     }
-    
+
     .background-option::before {
         content: '';
         position: absolute;
-        inset: 0;
-        background: linear-gradient(135deg,
-            rgba(255, 255, 255, 0.1) 0%,
-            transparent 50%);
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent);
+        transition: left 0.6s ease;
+        z-index: 1;
+    }
+
+    .background-option:hover::before {
+        left: 100%;
+    }
+
+    .background-option.selected::after {
+        content: '✓';
+        position: absolute;
+        top: 0.5rem;
+        right: 0.5rem;
+        width: 1.8rem;
+        height: 1.8rem;
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 0.9rem;
         opacity: 0;
-        transition: opacity 0.3s ease;
+        transform: scale(0) rotate(-180deg);
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 4px 15px rgba(220, 38, 38, 0.4);
+        z-index: 2;
     }
-    
-    .background-option:hover:not(.disabled) {
-        border-color: rgba(255, 255, 255, 0.4);
-        background: rgba(255, 255, 255, 0.12);
-        transform: translateY(-4px) scale(1.02);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-    }
-    
-    .background-option:hover:not(.disabled)::before {
+
+    .background-option.selected::after {
         opacity: 1;
+        transform: scale(1) rotate(0deg);
     }
-    
+
+    .background-option.selecting {
+        transform: scale(0.95);
+        transition: transform 0.2s ease;
+    }
+
+    .background-option.selecting .background-image {
+        filter: brightness(1.3) contrast(1.2);
+    }
+
+    /* Pulse animation for newly selected backgrounds - Deep Red */
+    @keyframes backgroundPulse {
+        0% {
+            box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7);
+        }
+        70% {
+            box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+        }
+        100% {
+            box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+        }
+    }
+
     .background-option.selected {
-        border-color: rgba(255, 255, 255, 0.7);
-        background: rgba(255, 255, 255, 0.2);
-        transform: translateY(-4px) scale(1.05);
-        box-shadow: 0 12px 40px rgba(255, 255, 255, 0.1);
+        animation: backgroundPulse 0.8s ease-out;
     }
-    
-    .background-option.selected::before {
-        opacity: 1;
+
+    .background-option {
+        background: rgba(255, 255, 255, 0.12);
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        border-radius: clamp(0.7rem, 1.4vw, 1rem);
+        padding: clamp(0.7rem, 1.4vw, 1rem);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        max-width: 180px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
     }
-    
-    /* DISABLED BACKGROUND STATE */
+
+    .background-option:hover:not(.disabled) {
+        border-color: rgba(255, 255, 255, 0.55);
+        background: rgba(255, 255, 255, 0.18);
+        transform: translateY(-2px) scale(1.01);
+    }
+
+    .background-option.selected {
+        border-color: rgba(220, 38, 38, 0.85);
+        background: rgba(220, 38, 38, 0.15);
+        transform: translateY(-2px) scale(1.02);
+    }
+
     .background-option.disabled {
         opacity: 0.3;
         cursor: not-allowed;
         filter: grayscale(1);
-        transform: scale(0.95);
     }
-    
-    .background-option.disabled::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.6);
-        border-radius: inherit;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-    
-    .background-option.disabled::after {
-        content: '🔒';
-        font-size: 1.5rem;
-        color: rgba(255, 255, 255, 0.6);
-    }
-    
+
+    /* Natural Background Images */
     .background-image {
         width: 100%;
-        height: clamp(70px, 12vw, 85px);
+        height: clamp(100px, 18vw, 130px);
         object-fit: cover;
-        border-radius: calc(clamp(0.625rem, 1.2vw, 0.875rem) - 4px);
-        margin-bottom: clamp(0.5rem, 1vw, 0.75rem);
+        border-radius: calc(clamp(0.7rem, 1.4vw, 1rem) - 4px);
+        margin-bottom: clamp(0.6rem, 1.2vw, 0.9rem);
         transition: all 0.3s ease;
-        filter: brightness(0.9) contrast(1.1);
+        filter: brightness(1.0) contrast(1.0) saturate(1.0);
     }
-    
-    .background-option:hover:not(.disabled) .background-image {
-        filter: brightness(1.1) contrast(1.2);
-        transform: scale(1.05);
+
+    .background-option:hover .background-image {
+        filter: brightness(1.1) contrast(1.1) saturate(1.0);
     }
-    
+
     .background-option.selected .background-image {
-        filter: brightness(1.2) contrast(1.3);
-        transform: scale(1.05);
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        filter: brightness(1.15) contrast(1.1) saturate(1.0);
     }
-    
+
     .background-name {
-        font-size: clamp(0.6875rem, 1.1vw, 0.75rem);
-        color: rgba(255, 255, 255, 0.8);
+        font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+        color: rgba(255, 255, 255, 0.95);
         font-weight: 500;
-        transition: color 0.3s ease;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     }
-    
-    .background-option:hover:not(.disabled) .background-name,
-    .background-option.selected .background-name {
-        color: white;
-    }
-    
-    /* CENTERED EXTRA ITEMS */
+
+    /* Extra Items - Clean */
     .extras-section {
-        margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
-    }
-    
-    .extras-title {
-        font-size: clamp(0.9375rem, 1.6vw, 1rem);
-        font-weight: 500;
-        color: rgba(255, 255, 255, 0.9);
-        margin-bottom: clamp(1rem, 2vw, 1.5rem);
-        text-align: center;
+        margin-bottom: clamp(2rem, 4vw, 2.8rem);
+        padding: clamp(1.3rem, 2.5vw, 1.8rem);
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: clamp(0.9rem, 1.8vw, 1.3rem);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
         position: relative;
         z-index: 10;
     }
-    
+
+    .extras-title {
+        font-size: clamp(1rem, 1.8vw, 1.15rem);
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.95);
+        margin-bottom: clamp(1.3rem, 2.5vw, 1.8rem);
+        text-align: center;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+
     .extras-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: clamp(1rem, 2vw, 1.25rem);
+        gap: clamp(1.2rem, 2.5vw, 1.5rem);
         justify-items: center;
     }
-    
+
     @media (min-width: 768px) {
         .extras-grid {
             grid-template-columns: 1fr 1fr;
         }
     }
-    
+
     @media (min-width: 1024px) {
         .extras-grid {
             grid-template-columns: 1fr 1fr 1fr;
         }
     }
-    
+
     .extras-category {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: clamp(0.625rem, 1.2vw, 0.875rem);
-        padding: clamp(1rem, 2vw, 1.25rem);
+        background: rgba(255, 255, 255, 0.10);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: clamp(0.7rem, 1.4vw, 1rem);
+        padding: clamp(1.2rem, 2.5vw, 1.5rem);
         transition: all 0.3s ease;
         position: relative;
         overflow: hidden;
         width: 100%;
-        max-width: 280px;
+        max-width: 300px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
     }
-    
-    .extras-category::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 2px;
-        background: linear-gradient(90deg,
-            transparent,
-            rgba(255, 255, 255, 0.2),
-            transparent);
-        transform: translateX(-100%);
-        transition: transform 0.6s ease;
-    }
-    
-    .extras-category:hover::before {
-        transform: translateX(100%);
-    }
-    
+
     .extras-category:hover {
-        background: rgba(255, 255, 255, 0.08);
-        border-color: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.30);
         transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
     }
-    
+
     .category-title {
-        font-size: clamp(0.8125rem, 1.4vw, 0.875rem);
+        font-size: clamp(0.85rem, 1.5vw, 0.95rem);
         font-weight: 600;
         color: white;
-        margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
+        margin-bottom: clamp(0.9rem, 1.8vw, 1.2rem);
         text-align: center;
-        position: relative;
-        z-index: 10;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
     }
-    
+
     .extra-item {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 0.75rem;
-        padding: 0.5rem 0;
+        margin-bottom: 0.9rem;
+        padding: 0.6rem 0;
         transition: all 0.3s ease;
-        border-radius: 0.375rem;
+        border-radius: 0.5rem;
     }
-    
+
     .extra-item:hover {
-        background: rgba(255, 255, 255, 0.05);
-        padding-left: 0.5rem;
-        padding-right: 0.5rem;
+        background: rgba(255, 255, 255, 0.10);
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
     }
-    
-    .extra-item:last-child {
-        margin-bottom: 0;
-    }
-    
-    .extra-info {
-        flex: 1;
-        position: relative;
-        z-index: 10;
-    }
-    
+
     .extra-name {
-        font-size: clamp(0.6875rem, 1.1vw, 0.75rem);
-        color: rgba(255, 255, 255, 0.8);
+        font-size: clamp(0.75rem, 1.2vw, 0.85rem);
+        color: rgba(255, 255, 255, 0.95);
         font-weight: 500;
-        transition: color 0.3s ease;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     }
-    
-    .extra-item:hover .extra-name {
-        color: white;
-    }
-    
+
     .extra-price {
-        font-size: clamp(0.6875rem, 1.1vw, 0.75rem);
-        color: rgba(255, 255, 255, 0.6);
-        margin-right: 0.75rem;
-        transition: color 0.3s ease;
-        font-weight: 500;
-    }
-    
-    .extra-item:hover .extra-price {
+        font-size: clamp(0.75rem, 1.2vw, 0.85rem);
         color: rgba(255, 255, 255, 0.8);
+        margin-right: 0.9rem;
+        font-weight: 500;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     }
-    
+
     .extra-checkbox {
-        width: 18px;
-        height: 18px;
-        accent-color: rgba(255, 255, 255, 0.8);
+        width: 20px;
+        height: 20px;
+        accent-color: rgba(220, 38, 38, 0.9);
         cursor: pointer;
         transition: all 0.3s ease;
-        transform: scale(1);
     }
-    
-    .extra-checkbox:hover {
-        transform: scale(1.1);
-    }
-    
-    .extra-checkbox:checked {
-        transform: scale(1.2);
-    }
-    
-    /* CENTERED NOTES SECTION */
-    .notes-section {
-        margin-bottom: clamp(1.75rem, 3.5vw, 2.5rem);
-    }
-    
+
+    /* Notes Section */
     .notes-textarea {
         width: 100%;
-        min-height: clamp(80px, 15vw, 120px);
-        padding: clamp(0.75rem, 1.8vw, 1rem) clamp(1rem, 2vw, 1.25rem);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        border-radius: clamp(0.5rem, 1vw, 0.75rem);
-        background: rgba(255, 255, 255, 0.08);
-        font-size: clamp(0.8125rem, 1.4vw, 0.875rem);
+        min-height: clamp(100px, 18vw, 140px);
+        padding: clamp(0.9rem, 2vw, 1.2rem) clamp(1.2rem, 2.5vw, 1.5rem);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: clamp(0.6rem, 1.2vw, 0.9rem);
+        background: rgba(255, 255, 255, 0.15);
+        font-size: clamp(0.85rem, 1.5vw, 0.95rem);
         color: white;
         resize: vertical;
         font-family: inherit;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+        backdrop-filter: blur(25px);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        position: relative;
+        z-index: 10;
     }
-    
+
     .notes-textarea:focus {
         outline: none;
-        border-color: rgba(255, 255, 255, 0.6);
-        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.25);
         transform: translateY(-2px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
     }
-    
-    .notes-textarea:hover {
-        border-color: rgba(255, 255, 255, 0.4);
-        background: rgba(255, 255, 255, 0.12);
-    }
-    
+
     .notes-textarea::placeholder {
-        color: rgba(255, 255, 255, 0.5);
-        transition: color 0.3s ease;
+        color: rgba(255, 255, 255, 0.6);
     }
-    
-    .notes-textarea:focus::placeholder {
-        color: rgba(255, 255, 255, 0.3);
-    }
-    
-    /* CENTERED TOTAL AND SUBMIT */
-    .total-section {
-        text-align: center;
-        margin-bottom: 1.5rem;
-    }
-    
-    .total-price {
-        font-size: clamp(1.25rem, 2.5vw, 1.5rem);
-        font-weight: 800;
-        color: white;
-        margin-bottom: clamp(1.25rem, 2.5vw, 1.5rem);
-        transition: all 0.3s ease;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+
+    /* Notes Section - Improved Spacing */
+    .notes-section {
+        margin-bottom: clamp(3rem, 5vw, 4rem);
+        padding: clamp(1.5rem, 3vw, 2rem);
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: clamp(1rem, 2vw, 1.5rem);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
         position: relative;
+        z-index: 10;
     }
-    
-    .total-price.updating {
-        animation: priceUpdate 0.3s ease-out;
+
+    .form-description {
+        font-size: clamp(0.8rem, 1.4vw, 0.9rem);
+        color: rgba(255, 255, 255, 0.7);
+        margin-bottom: clamp(1.2rem, 2.5vw, 1.5rem);
+        line-height: 1.6;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     }
-    
-    @keyframes priceUpdate {
-        0% { transform: scale(1); }
-        50% { transform: scale(1.05); color: #ffffff; }
-        100% { transform: scale(1); }
+
+    /* TOTAL PEMBAYARAN - Deep Red Theme */
+    .total-payment-section {
+        margin-bottom: clamp(2.5rem, 4vw, 3rem);
+        position: relative;
+        z-index: 10;
     }
-    
-    .submit-btn {
-        width: 100%;
-        max-width: 320px;
-        padding: clamp(1rem, 2vw, 1.25rem) clamp(2rem, 4vw, 2.5rem);
-        background: linear-gradient(135deg, 
-            rgba(255, 255, 255, 0.15) 0%, 
-            rgba(255, 255, 255, 0.1) 100%);
-        border: 2px solid rgba(255, 255, 255, 0.3);
-        border-radius: clamp(0.625rem, 1.2vw, 0.875rem);
-        color: white;
-        font-size: clamp(0.875rem, 1.6vw, 1rem);
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        cursor: pointer;
-        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        backdrop-filter: blur(15px);
+
+    .total-payment-card {
+        background: linear-gradient(135deg,
+                rgba(255, 255, 255, 0.15) 0%,
+                rgba(255, 255, 255, 0.08) 100%);
+        border: 2px solid rgba(255, 255, 255, 0.25);
+        border-radius: clamp(1.2rem, 2.5vw, 1.8rem);
+        padding: clamp(1.5rem, 3vw, 2rem);
+        backdrop-filter: blur(35px);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
         position: relative;
         overflow: hidden;
-        transform: translateZ(0);
+        text-align: center;
     }
-    
-    .submit-btn::before {
+
+    .total-amount {
+        font-size: clamp(1.8rem, 4vw, 2.5rem);
+        font-weight: 800;
+        color: rgba(220, 38, 38, 0.95);
+        text-shadow: 0 2px 12px rgba(220, 38, 38, 0.4);
+        transition: all 0.4s ease;
+    }
+
+    .total-amount.updating {
+        transform: scale(1.05);
+        color: rgba(239, 68, 68, 0.95);
+        text-shadow: 0 2px 12px rgba(239, 68, 68, 0.4);
+    }
+
+    /* SUBMIT SECTION - Deep Red Theme */
+    .submit-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(1rem, 2vw, 1.5rem);
+        position: relative;
+        z-index: 10;
+    }
+
+    .submit-btn-premium {
+        width: 100%;
+        max-width: min(420px, calc(100vw - 2rem));
+        background: linear-gradient(135deg,
+                rgba(220, 38, 38, 0.9) 0%,
+                rgba(185, 28, 28, 0.9) 50%,
+                rgba(153, 27, 27, 0.9) 100%);
+        border: 2px solid rgba(220, 38, 38, 0.6);
+        border-radius: clamp(1rem, 2vw, 1.5rem);
+        padding: 0;
+        color: white;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(30px);
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(220, 38, 38, 0.4);
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .submit-btn-premium::before {
         content: '';
         position: absolute;
         inset: 0;
         background: linear-gradient(135deg,
-            rgba(255, 255, 255, 0.2) 0%,
-            rgba(255, 255, 255, 0.1) 100%);
+                rgba(255, 255, 255, 0.2) 0%,
+                transparent 50%,
+                rgba(255, 255, 255, 0.1) 100%);
         opacity: 0;
         transition: opacity 0.3s ease;
     }
-    
-    .submit-btn:hover {
-        background: linear-gradient(135deg, 
-            rgba(255, 255, 255, 0.25) 0%, 
-            rgba(255, 255, 255, 0.15) 100%);
-        border-color: rgba(255, 255, 255, 0.6);
-        transform: translateY(-4px) scale(1.02);
-        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    }
-    
-    .submit-btn:hover::before {
+
+    .submit-btn-premium:hover::before {
         opacity: 1;
     }
-    
-    .submit-btn:active {
-        transform: translateY(-2px) scale(1.01);
-        transition: transform 0.1s ease;
+
+    .submit-btn-premium:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 30px 80px rgba(220, 38, 38, 0.5);
+        border-color: rgba(220, 38, 38, 0.8);
     }
-    
-    .submit-btn:disabled {
-        opacity: 0.6;
+
+    .submit-btn-premium:active {
+        transform: translateY(-1px) scale(1.01);
+        transition: all 0.1s ease;
+    }
+
+    .btn-content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(0.8rem, 2vw, 1.5rem);
+        padding: clamp(1.2rem, 2.5vw, 1.6rem) clamp(1.5rem, 3vw, 2rem);
+        position: relative;
+        z-index: 2;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .btn-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: clamp(2rem, 3.5vw, 2.5rem);
+        height: clamp(2rem, 3.5vw, 2.5rem);
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        transition: all 0.3s ease;
+        flex-shrink: 0;
+    }
+
+    .submit-btn-premium:hover .btn-icon {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(15deg) scale(1.1);
+    }
+
+    .btn-text-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.2rem;
+        text-align: left;
+    }
+
+    .btn-text {
+        font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+        line-height: 1.2;
+    }
+
+    .btn-subtext {
+        font-size: clamp(0.7rem, 1.3vw, 0.8rem);
+        font-weight: 400;
+        opacity: 0.9;
+        text-transform: none;
+        letter-spacing: normal;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        line-height: 1.3;
+    }
+
+    .btn-loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: clamp(1.2rem, 2.5vw, 1.6rem);
+        position: absolute;
+        inset: 0;
+        background: inherit;
+        z-index: 3;
+        opacity: 0;
+        transform: scale(0.9);
+        transition: all 0.3s ease;
+    }
+
+    .btn-loading.show {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .loading-spinner {
+        width: 20px;
+        height: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top: 2px solid white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .submit-btn-premium:disabled {
+        opacity: 0.7;
         cursor: not-allowed;
         transform: none !important;
-        box-shadow: none !important;
     }
-    
-    .submit-btn.loading {
-        animation: buttonLoading 1s ease-in-out infinite;
+
+    .submit-note {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 0.6rem;
+        font-size: clamp(0.7rem, 1.2vw, 0.8rem);
+        color: rgba(255, 255, 255, 0.6);
+        text-align: center;
+        max-width: 400px;
+        margin: 0 auto;
+        line-height: 1.4;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
     }
-    
-    @keyframes buttonLoading {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.7; }
+
+    .submit-note svg {
+        flex-shrink: 0;
+        opacity: 0.7;
+        margin-top: 0.1rem;
     }
-    
-    /* SUCCESS MESSAGE */
+
+    /* Success Message - Deep Red Theme */
     .success-message {
-        background: linear-gradient(135deg, 
-            rgba(34, 197, 94, 0.2), 
-            rgba(34, 197, 94, 0.1));
-        border: 1px solid rgba(34, 197, 94, 0.4);
-        border-radius: clamp(0.625rem, 1.2vw, 0.875rem);
-        padding: clamp(1rem, 2vw, 1.5rem);
-        margin-bottom: 1.5rem;
-        color: #86efac;
-        font-size: clamp(0.8125rem, 1.4vw, 0.875rem);
+        background: linear-gradient(135deg,
+                rgba(220, 38, 38, 0.30),
+                rgba(220, 38, 38, 0.18));
+        border: 1px solid rgba(220, 38, 38, 0.6);
+        border-radius: clamp(0.7rem, 1.4vw, 1rem);
+        padding: clamp(1.2rem, 2.5vw, 1.8rem);
+        margin-bottom: 1.8rem;
+        color: #fca5a5;
+        font-size: clamp(0.85rem, 1.5vw, 0.95rem);
         text-align: center;
         display: none;
-        backdrop-filter: blur(15px);
-        box-shadow: 0 8px 32px rgba(34, 197, 94, 0.1);
+        backdrop-filter: blur(30px);
+        box-shadow: 0 20px 50px rgba(220, 38, 38, 0.3);
+        position: relative;
+        z-index: 10;
     }
-    
+
     .success-message.show {
         display: block;
-        animation: successSlideIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
-    
-    @keyframes successSlideIn {
-        from {
-            opacity: 0;
-            transform: translateY(-20px) scale(0.95);
+
+    /* Error Messages */
+    .error-message {
+        display: block;
+        min-height: 1.2rem;
+        color: #ef4444;
+        font-size: 0.8rem;
+        margin-top: 0.4rem;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+        font-weight: 500;
+    }
+
+    /* Screen Reader Only */
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    /* TERMS AND CONDITIONS MODAL - Deep Red Theme */
+    .terms-modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(8px);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(0.5rem, 2vw, 1rem);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+    }
+
+    .terms-modal-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .terms-modal {
+        background: linear-gradient(135deg,
+                rgba(30, 30, 30, 0.98) 0%,
+                rgba(20, 20, 20, 0.99) 100%);
+        border: 2px solid rgba(255, 255, 255, 0.15);
+        border-radius: clamp(1rem, 2vw, 1.5rem);
+        width: 100%;
+        max-width: min(95vw, 1000px);
+        max-height: min(95vh, 800px);
+        backdrop-filter: blur(30px);
+        box-shadow: 0 40px 120px rgba(0, 0, 0, 0.8);
+        position: relative;
+        overflow: hidden;
+        transform: scale(0.9) translateY(20px);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .terms-modal-overlay.show .terms-modal {
+        transform: scale(1) translateY(0);
+    }
+
+    .terms-modal-header {
+        padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.5rem);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        position: relative;
+        flex-shrink: 0;
+        background: rgba(255, 255, 255, 0.02);
+    }
+
+    .terms-modal-title {
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 700;
+        color: white;
+        text-align: center;
+        margin: 0;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+    }
+
+    .terms-modal-subtitle {
+        font-size: clamp(0.9rem, 1.8vw, 1.1rem);
+        color: rgba(255, 255, 255, 0.7);
+        text-align: center;
+        margin: clamp(0.5rem, 1vw, 0.8rem) 0 0;
+        font-weight: 400;
+        line-height: 1.4;
+    }
+
+    .terms-modal-close {
+        position: absolute;
+        top: clamp(1rem, 2vw, 1.5rem);
+        right: clamp(1rem, 2vw, 1.5rem);
+        width: clamp(36px, 5vw, 44px);
+        height: clamp(36px, 5vw, 44px);
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        backdrop-filter: blur(20px);
+    }
+
+    .terms-modal-close:hover {
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.4);
+        transform: scale(1.1);
+    }
+
+    .terms-modal-close svg {
+        width: clamp(18px, 3vw, 22px);
+        height: clamp(18px, 3vw, 22px);
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .terms-modal-body {
+        padding: clamp(1rem, 2.5vw, 2rem) clamp(1.5rem, 3vw, 2.5rem);
+        flex: 1;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+    }
+
+    .terms-modal-body::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .terms-modal-body::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .terms-modal-body::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 4px;
+    }
+
+    .terms-modal-body::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.5);
+    }
+
+    .terms-content {
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.6;
+        font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+        columns: 1;
+        column-gap: clamp(2rem, 4vw, 3rem);
+    }
+
+    @media (min-width: 768px) {
+        .terms-content {
+            columns: 2;
         }
-        to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
+        .terms-content h3 {
+            break-after: avoid;
+            break-inside: avoid;
         }
     }
-    
-    /* ANIMATIONS */
-    @keyframes scrollUpSeamless {
-        0% { transform: translateY(0); }
-        100% { transform: translateY(-50%); }
+
+    .terms-content h3 {
+        color: white;
+        font-size: clamp(1rem, 1.8vw, 1.2rem);
+        font-weight: 600;
+        margin: clamp(1.5rem, 2.5vw, 2rem) 0 clamp(0.8rem, 1.5vw, 1rem);
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+        break-inside: avoid;
+        position: relative;
     }
-    
-    @keyframes scrollDownSeamless {
-        0% { transform: translateY(-50%); }
-        100% { transform: translateY(0); }
+
+    .terms-content h3:first-child {
+        margin-top: 0;
     }
-    
-    /* PERFECT RESPONSIVE DESIGN */
+
+    .terms-content h3::before {
+        content: '';
+        position: absolute;
+        left: -1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 4px;
+        height: 1.2em;
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        border-radius: 2px;
+    }
+
+    .terms-content ul {
+        margin: clamp(0.8rem, 1.5vw, 1rem) 0 clamp(1.2rem, 2vw, 1.5rem);
+        padding-left: clamp(1.2rem, 2vw, 1.5rem);
+        break-inside: avoid;
+    }
+
+    .terms-content li {
+        margin-bottom: clamp(0.6rem, 1vw, 0.8rem);
+        color: rgba(255, 255, 255, 0.85);
+        break-inside: avoid;
+        position: relative;
+    }
+
+    .terms-content li::marker {
+        color: rgba(220, 38, 38, 0.8);
+    }
+
+    .terms-content strong {
+        color: rgba(255, 255, 255, 0.95);
+        font-weight: 600;
+        background: rgba(220, 38, 38, 0.1);
+        padding: 0.1em 0.3em;
+        border-radius: 0.2em;
+    }
+
+    .terms-content p {
+        margin-bottom: clamp(0.8rem, 1.5vw, 1rem);
+        break-inside: avoid;
+    }
+
+    .terms-modal-footer {
+        padding: 0 clamp(1.5rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2rem);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(0, 0, 0, 0.2);
+        flex-shrink: 0;
+    }
+
+    .terms-agreement {
+        display: flex;
+        align-items: flex-start;
+        gap: clamp(1rem, 2vw, 1.5rem);
+        margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
+        padding: clamp(1.2rem, 2.5vw, 1.8rem);
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: clamp(0.8rem, 1.5vw, 1rem);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .terms-checkbox {
+        width: 22px;
+        height: 22px;
+        accent-color: rgba(220, 38, 38, 0.9);
+        cursor: pointer;
+        margin-top: 2px;
+        flex-shrink: 0;
+    }
+
+    .terms-agreement-text {
+        font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+        color: rgba(255, 255, 255, 0.9);
+        line-height: 1.6;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    }
+
+    .terms-modal-actions {
+        display: flex;
+        gap: clamp(0.8rem, 1.5vw, 1rem);
+        justify-content: center;
+    }
+
+    .terms-btn {
+        padding: clamp(0.8rem, 1.5vw, 1rem) clamp(1.5rem, 3vw, 2rem);
+        border-radius: clamp(0.6rem, 1.2vw, 0.8rem);
+        font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        backdrop-filter: blur(20px);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        min-width: 120px;
+    }
+
+    .terms-btn-cancel {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.3);
+        color: rgba(255, 255, 255, 0.9);
+    }
+
+    .terms-btn-cancel:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-color: rgba(255, 255, 255, 0.5);
+        transform: translateY(-2px);
+    }
+
+    .terms-btn-submit {
+        background: linear-gradient(135deg,
+                rgba(220, 38, 38, 0.9) 0%,
+                rgba(185, 28, 28, 0.9) 100%);
+        border-color: rgba(220, 38, 38, 0.6);
+        color: white;
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .terms-btn-submit.enabled {
+        opacity: 1;
+        cursor: pointer;
+    }
+
+    .terms-btn-submit.enabled:hover {
+        background: linear-gradient(135deg,
+                rgba(220, 38, 38, 1) 0%,
+                rgba(185, 28, 28, 1) 100%);
+        border-color: rgba(220, 38, 38, 0.8);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(220, 38, 38, 0.4);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 640px) {
+        .btn-content {
+            flex-direction: column;
+            gap: 0.6rem;
+            text-align: center;
+            padding: clamp(1.1rem, 2.2vw, 1.4rem) clamp(1.2rem, 2.5vw, 1.6rem);
+        }
+
+        .btn-text-content {
+            align-items: center;
+            text-align: center;
+        }
+
+        .terms-modal-actions {
+            flex-direction: column;
+        }
+
+        .terms-btn {
+            width: 100%;
+        }
+    }
+
     @media (max-width: 480px) {
         .content-wrapper {
             padding: 1.5rem 1rem 5rem;
         }
-        
-        .hero-title {
-            font-size: 2.25rem;
-        }
-        
-        .booking-section {
-            padding: 1.5rem;
-        }
-        
+
         .background-grid {
             grid-template-columns: repeat(2, 1fr);
         }
-        
+
         .extras-grid {
             grid-template-columns: 1fr;
         }
-        
+
         .form-grid {
             grid-template-columns: 1fr;
         }
-        
-        .packages-section {
+
+        .package-section {
             flex-direction: column;
         }
     }
-    
-    @media (max-width: 640px) {
-        .background-grid {
-            grid-template-columns: repeat(3, 1fr);
-        }
+
+    /* Accessibility */
+    .package-card:focus-visible,
+    .background-option:focus-visible,
+    .submit-btn-premium:focus-visible,
+    .form-input:focus-visible,
+    .form-select:focus-visible,
+    .notes-textarea:focus-visible,
+    .terms-modal-close:focus-visible,
+    .terms-btn:focus-visible {
+        outline: 3px solid rgba(255, 255, 255, 0.8);
+        outline-offset: 4px;
+        border-color: rgba(255, 255, 255, 0.6);
     }
-    
-    @media (min-width: 2560px) {
-        .content-grid {
-            max-width: 1100px;
-        }
-        
-        .side-panel {
-            width: 10rem;
-        }
-        
-        .main-content {
-            margin-left: 10rem;
-            margin-right: 10rem;
-        }
+
+    /* Performance Optimizations */
+    * {
+        will-change: auto;
     }
-    
-    /* PERFORMANCE OPTIMIZATIONS */
-    .side-panel:hover .gallery-scroll {
-        animation-play-state: paused;
+
+    .package-card,
+    .background-option,
+    .submit-btn-premium,
+    .pricing-image,
+    .terms-modal {
+        transform: translateZ(0);
+        backface-visibility: hidden;
     }
-    
+
+    /* Reduced Motion Support */
     @media (prefers-reduced-motion: reduce) {
         * {
             animation-duration: 0.01ms !important;
             animation-iteration-count: 1 !important;
             transition-duration: 0.01ms !important;
-        }
-        
-        .gallery-scroll {
-            animation: none !important;
-        }
-    }
-    
-    /* ACCESSIBILITY */
-    .package-card:focus-visible,
-    .background-option:focus-visible,
-    .submit-btn:focus-visible,
-    .form-input:focus-visible,
-    .form-select:focus-visible,
-    .notes-textarea:focus-visible {
-        outline: 3px solid rgba(255, 255, 255, 0.8);
-        outline-offset: 4px;
-        border-color: rgba(255, 255, 255, 0.6);
-    }
-    
-    /* TOUCH INTERACTIONS */
-    @media (hover: none) and (pointer: coarse) {
-        .package-card:active,
-        .background-option:active,
-        .submit-btn:active {
-            transform: scale(0.98);
-            transition: transform 0.1s ease;
-        }
-        
-        .pricing-image:active {
-            transform: scale(0.98);
-        }
-    }
-    
-    /* PRINT STYLES */
-    @media print {
-        .side-panel,
-        .cinematic-bg,
-        .cinematic-overlay,
-        .cinematic-vignette {
-            display: none !important;
-        }
-        
-        .main-content {
-            margin: 0 !important;
-        }
-        
-        .content-wrapper {
-            padding: 1rem !important;
-        }
-        
-        * {
-            background: white !important;
-            color: black !important;
-            box-shadow: none !important;
-        }
-    }
-    
-    /* HIGH CONTRAST MODE */
-    @media (prefers-contrast: high) {
-        .package-card,
-        .background-option,
-        .extras-category,
-        .form-input,
-        .form-select,
-        .notes-textarea {
-            border-width: 2px;
         }
     }
 </style>
@@ -1222,118 +1416,112 @@
 
 @section('content')
 <div class="main-container w-full">
-    <!-- Cinematic Background -->
-    <div class="cinematic-bg" style="background-image: url('{{ asset('images/prewed.jpg') }}');">
+    <!-- Clean Background -->
+    <div class="cinematic-bg">
         <div class="cinematic-overlay"></div>
-        <div class="cinematic-vignette"></div>
     </div>
-    
-    <!-- Side Galleries -->
-    <div class="side-panel" style="left: 0;">
-        <div class="gallery-container">
-            <div class="gallery-scroll up" id="leftGallery"></div>
-        </div>
-    </div>
-    <div class="side-panel" style="right: 0;">
-        <div class="gallery-container">
-            <div class="gallery-scroll down" id="rightGallery"></div>
-        </div>
-    </div>
-    
+
     <!-- Main Content -->
-    <div class="content-wrapper main-content">
+    <div class="content-wrapper">
         <!-- Hero Section -->
         <div class="hero-section">
             <div class="studio-brand">PEACEPHOTOSTUDIO</div>
             <h1 class="hero-title font-dancing">Pre-Wedding</h1>
             <p class="hero-description">
-                Beautiful and Full Histories - Capture your eternal love story with romantic and elegant pre-wedding photography sessions that will create memories to last a lifetime
+                Beautiful and Full Histories - Capture your eternal love story with romantic and elegant pre-wedding
+                photography sessions that will create memories to last a lifetime
             </p>
         </div>
-        
+
         <!-- Main Content Grid -->
         <div class="content-grid">
             <!-- Pricing Image Section -->
             <div class="pricing-section">
-                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Prewed.jpg-UpLSsznphTm6fDHHEB4n3XtwwqqT8d.jpeg" alt="Pre-Wedding Package Flyer" class="pricing-image" loading="lazy">
+                <img src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Prewed_price.jpg-DV6Cgo0Ug7wR0yMXl2Ok7Igf4oA7GB.jpeg" alt="Pre-Wedding Package Flyer" class="pricing-image" loading="lazy">
             </div>
-            
+
             <!-- Package Cards Section -->
-            <div class="packages-section">
+            <div class="package-section">
                 <!-- Prewed I Package -->
-                <div class="package-card" data-package="prewed1" data-price="700000" data-backgrounds="2" tabindex="0" role="button" aria-label="Select Prewed I Package">
+                <div class="package-card" data-package="prewed1" data-price="700000" data-backgrounds="2" tabindex="0"
+                    role="button" aria-label="Select Prewed I Package">
                     <div class="package-header">
                         <h3 class="package-title font-dancing">Prewed I</h3>
                         <div class="package-price">IDR 700k</div>
                     </div>
                     <ul class="package-features">
-                        <li>50 Menit Photosession</li>
-                        <li>2 Background Options</li>
-                        <li>20 Edited Photos</li>
-                        <li>Max 1 Wardrobe Change</li>
+                        <li>50 Minutes Photosession</li>
+                        <li>2 Background</li>
+                        <li>20 Edited Photo</li>
+                        <li>Max 1 Wardrobe</li>
                         <li>1 Photo Printed 12rs + Frame</li>
-                        <li>Google Drive Access (1 Month)</li>
+                        <li>Google Drive Expired 1 Month</li>
                     </ul>
                 </div>
-                
+
                 <!-- Prewed II Package -->
-                <div class="package-card" data-package="prewed2" data-price="1000000" data-backgrounds="3" tabindex="0" role="button" aria-label="Select Prewed II Package">
+                <div class="package-card" data-package="prewed2" data-price="1000000" data-backgrounds="3" tabindex="0"
+                    role="button" aria-label="Select Prewed II Package">
                     <div class="package-header">
                         <h3 class="package-title font-dancing">Prewed II</h3>
                         <div class="package-price">IDR 1000k</div>
                     </div>
                     <ul class="package-features">
-                        <li>70 Menit Photosession</li>
-                        <li>3 Background Options</li>
-                        <li>40 Edited Photos</li>
-                        <li>Max 2 Wardrobe Changes</li>
-                        <li>2 Photos Printed 16rs + Frame</li>
-                        <li>Google Drive Access (1 Month)</li>
+                        <li>70 Minutes Photosession</li>
+                        <li>3 Background</li>
+                        <li>40 Edited Photo</li>
+                        <li>Max 2 Wardrobe</li>
+                        <li>2 Photo Printed 16rs + Frame</li>
+                        <li>Google Drive Expired 1 Month</li>
                     </ul>
                 </div>
             </div>
         </div>
-        
+
         <!-- Booking Form Section -->
         <div class="booking-section">
             <h2 class="booking-title font-dancing">Book Your Dream Session</h2>
             
             <!-- Package Selection Notice -->
             <div class="package-notice" id="packageNotice" role="alert" aria-live="polite">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
                 <span>Silakan pilih paket terlebih dahulu untuk melihat pilihan background yang tersedia</span>
             </div>
-            
+
             <div class="success-message" id="successMessage" role="alert" aria-live="polite">
                 <svg class="inline w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                 </svg>
                 Booking request sent successfully! We'll contact you soon via WhatsApp.
             </div>
-            
+
             <form id="bookingForm" novalidate>
                 <!-- Basic Information -->
                 <div class="form-grid">
                     <div class="form-group">
                         <label for="contactName" class="form-label">Nama Kontak</label>
-                        <input type="text" id="contactName" name="contactName" class="form-input" placeholder="Nama lengkap" required aria-describedby="contactName-error">
+                        <input type="text" id="contactName" name="contactName" class="form-input"
+                            placeholder="Nama lengkap" required aria-describedby="contactName-error">
                         <div id="contactName-error" class="error-message" role="alert" aria-live="polite"></div>
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="phone" class="form-label">Nomor WhatsApp</label>
-                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="08xxxxxxxxxx" required pattern="[0-9]{10,15}" aria-describedby="phone-error">
+                        <input type="tel" id="phone" name="phone" class="form-input" placeholder="08xxxxxxxxxx" required
+                            pattern="[0-9]{10,15}" aria-describedby="phone-error">
                         <div id="phone-error" class="error-message" role="alert" aria-live="polite"></div>
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="date" class="form-label">Tanggal Pemotretan</label>
-                        <input type="date" id="date" name="date" class="form-input" required aria-describedby="date-error">
+                        <input type="date" id="date" name="date" class="form-input" required
+                            aria-describedby="date-error">
                         <div id="date-error" class="error-message" role="alert" aria-live="polite"></div>
                     </div>
-                    
+
                     <div class="form-group">
                         <label for="time" class="form-label">Waktu Pemotretan</label>
                         <select id="time" name="time" class="form-select" required aria-describedby="time-error">
@@ -1346,7 +1534,7 @@
                         <div id="time-error" class="error-message" role="alert" aria-live="polite"></div>
                     </div>
                 </div>
-                
+
                 <!-- Dynamic Background Selection -->
                 <div class="background-section disabled" id="backgroundSection">
                     <div class="background-title">
@@ -1354,38 +1542,93 @@
                         <div class="background-counter" id="backgroundCounter">0/0 dipilih</div>
                     </div>
                     <div class="background-grid" role="group" aria-label="Background selection">
-                        <div class="background-option disabled" data-background="pure-white" data-name="Pure White" tabindex="0" role="button" aria-label="Select Pure White background">
-                            <img src="{{ asset('images/white.png') }}" alt="Pure White Studio Background" class="background-image" loading="lazy">
-                            <div class="background-name">Pure White</div>
+                        <div class="background-option disabled" data-background="prewed-1" data-name="Prewed 1"
+                            tabindex="0" role="button" aria-label="Select Prewed 1 background">
+                            <img src="{{ asset('images/prewed/1.jpg') }}" alt="Prewed Background 1"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 1</div>
                         </div>
-                        
-                        <div class="background-option disabled" data-background="prewed" data-name="Prewed Classic" tabindex="0" role="button" aria-label="Select Prewed Classic background">
-                            <img src="{{ asset('images/prewed.jpg') }}" alt="Prewed Classic Background" class="background-image" loading="lazy">
-                            <div class="background-name">Prewed Classic</div>
+                        <div class="background-option disabled" data-background="prewed-2" data-name="Prewed 2"
+                            tabindex="0" role="button" aria-label="Select Prewed 2 background">
+                            <img src="{{ asset('images/prewed/2.jpg') }}" alt="Prewed Background 2"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 2</div>
                         </div>
-                        
-                        <div class="background-option disabled" data-background="family" data-name="Family Style" tabindex="0" role="button" aria-label="Select Family Style background">
-                            <img src="{{ asset('images/family.jpg') }}" alt="Family Style Background" class="background-image" loading="lazy">
-                            <div class="background-name">Family Style</div>
+                        <div class="background-option disabled" data-background="prewed-3" data-name="Prewed 3"
+                            tabindex="0" role="button" aria-label="Select Prewed 3 background">
+                            <img src="{{ asset('images/prewed/3.jpg') }}" alt="Prewed Background 3"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 3</div>
                         </div>
-                        
-                        <div class="background-option disabled" data-background="maternity" data-name="Maternity" tabindex="0" role="button" aria-label="Select Maternity background">
-                            <img src="{{ asset('images/maternity.jpg') }}" alt="Maternity Background" class="background-image" loading="lazy">
-                            <div class="background-name">Maternity</div>
+                        <div class="background-option disabled" data-background="prewed-4" data-name="Prewed 4"
+                            tabindex="0" role="button" aria-label="Select Prewed 4 background">
+                            <img src="{{ asset('images/prewed/4.jpg') }}" alt="Prewed Background 4"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 4</div>
                         </div>
-                        
-                        <div class="background-option disabled" data-background="graduation" data-name="Graduation" tabindex="0" role="button" aria-label="Select Graduation background">
-                            <img src="{{ asset('images/wisuda.jpg') }}" alt="Graduation Background" class="background-image" loading="lazy">
-                            <div class="background-name">Graduation</div>
+                        <div class="background-option disabled" data-background="prewed-5" data-name="Prewed 5"
+                            tabindex="0" role="button" aria-label="Select Prewed 5 background">
+                            <img src="{{ asset('images/prewed/5.jpg') }}" alt="Prewed Background 5"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 5</div>
                         </div>
-                        
-                        <div class="background-option disabled" data-background="baby" data-name="Baby Theme" tabindex="0" role="button" aria-label="Select Baby Theme background">
-                            <img src="{{ asset('images/bsc.jpg') }}" alt="Baby Theme Background" class="background-image" loading="lazy">
-                            <div class="background-name">Baby Theme</div>
+                        <div class="background-option disabled" data-background="prewed-6" data-name="Prewed 6"
+                            tabindex="0" role="button" aria-label="Select Prewed 6 background">
+                            <img src="{{ asset('images/prewed/6.jpg') }}" alt="Prewed Background 6"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 6</div>
+                        </div>
+                        <div class="background-option disabled" data-background="prewed-7" data-name="Prewed 7"
+                            tabindex="0" role="button" aria-label="Select Prewed 7 background">
+                            <img src="{{ asset('images/prewed/7.jpg') }}" alt="Prewed Background 7"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 7</div>
+                        </div>
+                        <div class="background-option disabled" data-background="prewed-8" data-name="Prewed 8"
+                            tabindex="0" role="button" aria-label="Select Prewed 8 background">
+                            <img src="{{ asset('images/prewed/8.jpg') }}" alt="Prewed Background 8"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 8</div>
+                        </div>
+                        <div class="background-option disabled" data-background="prewed-9" data-name="Prewed 9"
+                            tabindex="0" role="button" aria-label="Select Prewed 9 background">
+                            <img src="{{ asset('images/prewed/9.jpg') }}" alt="Prewed Background 9"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 9</div>
+                        </div>
+                        <div class="background-option disabled" data-background="prewed-10" data-name="Prewed 10"
+                            tabindex="0" role="button" aria-label="Select Prewed 10 background">
+                            <img src="{{ asset('images/prewed/10.jpg') }}" alt="Prewed Background 10"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 10</div>
+                        </div>
+                        <div class="background-option disabled" data-background="prewed-11" data-name="Prewed 11"
+                            tabindex="0" role="button" aria-label="Select Prewed 11 background">
+                            <img src="{{ asset('images/prewed/11.jpg') }}" alt="Prewed Background 11"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 11</div>
+                        </div>
+                        <div class="background-option disabled" data-background="prewed-12" data-name="Prewed 12"
+                            tabindex="0" role="button" aria-label="Select Prewed 12 background">
+                            <img src="{{ asset('images/prewed/12.jpg') }}" alt="Prewed Background 12"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 12</div>
+                        </div>
+                        <div class="background-option disabled" data-background="prewed-13" data-name="Prewed 13"
+                            tabindex="0" role="button" aria-label="Select Prewed 13 background">
+                            <img src="{{ asset('images/prewed/13.jpg') }}" alt="Prewed Background 13"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 13</div>
+                        </div>
+                        <div class="background-option disabled" data-background="prewed-14" data-name="Prewed 14"
+                            tabindex="0" role="button" aria-label="Select Prewed 14 background">
+                            <img src="{{ asset('images/prewed/14.jpg') }}" alt="Prewed Background 14"
+                                class="background-image" loading="lazy">
+                            <div class="background-name">Prewed 14</div>
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Extra Items -->
                 <div class="extras-section">
                     <div class="extras-title">Extra Item (Tambahan Opsional)</div>
@@ -1395,237 +1638,297 @@
                             <div class="category-title">Cetak Foto</div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Printed 4R</div>
+                                    <div class="extra-name">Printed 4R</div>
                                 </div>
                                 <span class="extra-price">Rp5.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Printed 4R" data-price="5000" aria-label="Add Printed 4R for Rp5.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Printed 4R" data-price="5000"
+                                    aria-label="Add Printed 4R for Rp5.000">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Printed 10R</div>
+                                    <div class="extra-name">Printed 10R</div>
                                 </div>
                                 <span class="extra-price">Rp20.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Printed 10R" data-price="20000" aria-label="Add Printed 10R for Rp20.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Printed 10R" data-price="20000"
+                                    aria-label="Add Printed 10R for Rp20.000">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Printed 12RS</div>
+                                    <div class="extra-name">Printed 12RS</div>
                                 </div>
                                 <span class="extra-price">Rp50.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Printed 12RS" data-price="50000" aria-label="Add Printed 12RS for Rp50.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Printed 12RS"
+                                    data-price="50000" aria-label="Add Printed 12RS for Rp50.000">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Printed 16RS</div>
+                                    <div class="extra-name">Printed 16RS</div>
                                 </div>
                                 <span class="extra-price">Rp100.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Printed 16RS" data-price="100000" aria-label="Add Printed 16RS for Rp100.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Printed 16RS"
+                                    data-price="100000" aria-label="Add Printed 16RS for Rp100.000">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Printed 20RS</div>
+                                    <div class="extra-name">Printed 20RS</div>
                                 </div>
                                 <span class="extra-price">Rp180.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Printed 20RS" data-price="180000" aria-label="Add Printed 20RS for Rp180.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Printed 20RS"
+                                    data-price="180000" aria-label="Add Printed 20RS for Rp180.000">
                             </div>
                         </div>
-                        
+
                         <!-- Frame Foto -->
                         <div class="extras-category">
                             <div class="category-title">Frame Foto</div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Frame 10RS</div>
+                                    <div class="extra-name">Frame 10RS</div>
                                 </div>
                                 <span class="extra-price">Rp45.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Frame 10RS" data-price="45000" aria-label="Add Frame 10RS for Rp45.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Frame 10RS" data-price="45000"
+                                    aria-label="Add Frame 10RS for Rp45.000">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Frame 12RS</div>
+                                    <div class="extra-name">Frame 12RS</div>
                                 </div>
                                 <span class="extra-price">Rp100.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Frame 12RS" data-price="100000" aria-label="Add Frame 12RS for Rp100.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Frame 12RS" data-price="100000"
+                                    aria-label="Add Frame 12RS for Rp100.000">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Frame 16RS</div>
+                                    <div class="extra-name">Frame 16RS</div>
                                 </div>
                                 <span class="extra-price">Rp150.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Frame 16RS" data-price="150000" aria-label="Add Frame 16RS for Rp150.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Frame 16RS" data-price="150000"
+                                    aria-label="Add Frame 16RS for Rp150.000">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Frame 20RS</div>
+                                    <div class="extra-name">Frame 20RS</div>
                                 </div>
                                 <span class="extra-price">Rp195.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Frame 20RS" data-price="195000" aria-label="Add Frame 20RS for Rp195.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Frame 20RS" data-price="195000"
+                                    aria-label="Add Frame 20RS for Rp195.000">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Sewa Gaun</div>
+                                    <div class="extra-name">Sewa Gaun</div>
                                 </div>
                                 <span class="extra-price">Rp200.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Sewa Gaun" data-price="200000" aria-label="Add Sewa Gaun for Rp200.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Sewa Gaun" data-price="200000"
+                                    aria-label="Add Sewa Gaun for Rp200.000">
                             </div>
                         </div>
-                        
+
                         <!-- Tambahan & Layanan -->
                         <div class="extras-category">
                             <div class="category-title">Tambahan & Layanan</div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Extra Person</div>
+                                    <div class="extra-name">Extra Person</div>
                                 </div>
                                 <span class="extra-price">Rp10.000 / orang</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Extra Person" data-price="10000" aria-label="Add Extra Person for Rp10.000 per person">
+                                <input type="checkbox" class="extra-checkbox" data-name="Extra Person"
+                                    data-price="10000" aria-label="Add Extra Person for Rp10.000 per person">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Extra Edit per Foto</div>
+                                    <div class="extra-name">Extra Edit per Foto</div>
                                 </div>
                                 <span class="extra-price">Rp10.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Extra Edit per Foto" data-price="10000" aria-label="Add Extra Edit per Foto for Rp10.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Extra Edit per Foto"
+                                    data-price="10000" aria-label="Add Extra Edit per Foto for Rp10.000">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Extra All File (Non-Edit)</div>
+                                    <div class="extra-name">Extra All File (Non-Edit)</div>
                                 </div>
                                 <span class="extra-price">Rp100.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Extra All File (Non-Edit)" data-price="100000" aria-label="Add Extra All File (Non-Edit) for Rp100.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Extra All File (Non-Edit)"
+                                    data-price="100000" aria-label="Add Extra All File (Non-Edit) for Rp100.000">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Extra Background</div>
+                                    <div class="extra-name">Extra Background</div>
                                 </div>
                                 <span class="extra-price">Rp100.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Extra Background" data-price="100000" aria-label="Add Extra Background for Rp100.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Extra Background"
+                                    data-price="100000" aria-label="Add Extra Background for Rp100.000">
                             </div>
                             <div class="extra-item">
                                 <div class="extra-info">
-                                    <div class="extra-name">[ ] Extra Wardrobe</div>
+                                    <div class="extra-name">Extra Wardrobe</div>
                                 </div>
                                 <span class="extra-price">Rp100.000</span>
-                                <input type="checkbox" class="extra-checkbox" data-name="Extra Wardrobe" data-price="100000" aria-label="Add Extra Wardrobe for Rp100.000">
+                                <input type="checkbox" class="extra-checkbox" data-name="Extra Wardrobe"
+                                    data-price="100000" aria-label="Add Extra Wardrobe for Rp100.000">
                             </div>
                         </div>
                     </div>
                 </div>
-                
+
                 <!-- Notes Section -->
                 <div class="notes-section">
-                    <label for="notes" class="form-label">Keterangan tambahan bisa kamu tambahkan di bawah daftar ini:</label>
-                    <textarea id="notes" name="notes" class="notes-textarea" placeholder="Tulis permintaan khusus atau catatan tambahan di sini..." aria-describedby="notes-help"></textarea>
-                    <div id="notes-help" class="sr-only">Optional field for additional requests or special notes</div>
+                    <div class="form-group">
+                        <label for="notes" class="form-label">Keterangan Tambahan</label>
+                        <div class="form-description">
+                            Tulis permintaan khusus, catatan tambahan, atau detail lainnya yang ingin Anda sampaikan
+                        </div>
+                        <textarea id="notes" name="notes" class="notes-textarea"
+                            placeholder="Contoh: Saya ingin foto dengan tema vintage, atau ada request pose tertentu..."
+                            aria-describedby="notes-help"></textarea>
+                        <div id="notes-help" class="sr-only">Optional field for additional requests or special notes
+                        </div>
+                    </div>
                 </div>
-                
-                <!-- Total and Submit -->
-                <div class="total-section">
-                    <div class="total-price" id="totalPrice" aria-live="polite">Total : RP.0-</div>
-                    <button type="submit" class="submit-btn" id="submitBtn" aria-describedby="submit-help">
-                        <span class="btn-text">SUBMIT</span>
+
+                <!-- TOTAL PEMBAYARAN -->
+                <div class="total-payment-section">
+                    <div class="total-payment-card">
+                        <div class="total-amount" id="totalPrice" aria-live="polite">Total : RP.0-</div>
+                    </div>
+                </div>
+
+                <!-- SUBMIT SECTION -->
+                <div class="submit-section">
+                    <button type="submit" class="submit-btn-premium" id="submitBtn" aria-describedby="submit-help">
+                        <div class="btn-content" id="btnContent">
+                            <div class="btn-icon">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                </svg>
+                            </div>
+                            <div class="btn-text-content">
+                                <span class="btn-text">Kirim Pemesanan</span>
+                                <span class="btn-subtext">Kami akan menghubungi Anda via WhatsApp</span>
+                            </div>
+                        </div>
+                        <div class="btn-loading" id="btnLoading" style="display: none;">
+                            <div class="loading-spinner"></div>
+                            <span>Mengirim...</span>
+                        </div>
                     </button>
                     <div id="submit-help" class="sr-only">Submit your pre-wedding booking request</div>
+                    <div class="submit-note">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span>Dengan mengirim formulir ini, Anda menyetujui untuk dihubungi oleh tim kami</span>
+                    </div>
                 </div>
             </form>
         </div>
     </div>
-    
+
     <!-- Bottom Navigation Component -->
     <x-bottom-nav current-route="prewed" />
+</div>
+
+<!-- TERMS AND CONDITIONS MODAL -->
+<div class="terms-modal-overlay" id="termsModal" role="dialog" aria-labelledby="termsModalTitle" aria-modal="true">
+    <div class="terms-modal">
+        <div class="terms-modal-header">
+            <h2 class="terms-modal-title" id="termsModalTitle">Syarat & Ketentuan</h2>
+            <p class="terms-modal-subtitle">(Aturan & Perjanjian Booking Photoshoot)</p>
+            <button class="terms-modal-close" id="termsModalClose" aria-label="Close terms and conditions">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+        <div class="terms-modal-body">
+            <div class="terms-content">
+                <h3>1. Waktu Pemotretan</h3>
+                <ul>
+                    <li>Harap datang tepat waktu sesuai jadwal yang telah disepakati.</li>
+                    <li>Keterlambatan lebih dari 15 menit dapat mengurangi durasi sesi atau membatalkan sesi tanpa
+                        pengembalian dana.</li>
+                </ul>
+
+                <h3>2. Pembayaran</h3>
+                <ul>
+                    <li><strong>Booking dinyatakan sah setelah melakukan pembayaran DP minimal 50%.</strong></li>
+                    <li>Pelunasan dilakukan sebelum sesi dimulai.</li>
+                    <li>Pembatalan sepihak dari pelanggan akan menyebabkan DP hangus.</li>
+                </ul>
+
+                <h3>3. Pemilihan Foto & Editing</h3>
+                <ul>
+                    <li>Jumlah foto edit sesuai paket.</li>
+                    <li>Pemilihan foto dilakukan maksimal 2 hari setelah sesi.</li>
+                    <li>Revisi hanya bisa dilakukan 1x untuk minor correction.</li>
+                </ul>
+
+                <h3>4. Hak Cipta & Publikasi</h3>
+                <p>Semua hasil foto dapat digunakan oleh Peace Photo Studio untuk keperluan promosi (Instagram, website,
+                    dll) kecuali pelanggan menyatakan keberatan saat booking.</p>
+
+                <h3>5. Wardrobe & Background</h3>
+                <ul>
+                    <li>Penggunaan wardrobe & background sesuai jumlah pada paket.</li>
+                    <li>Extra wardrobe/background akan dikenakan biaya tambahan.</li>
+                </ul>
+
+                <h3>6. Penyimpanan File</h3>
+                <ul>
+                    <li>Hasil foto disimpan di Google Drive selama 1 bulan.</li>
+                    <li>Lewat dari itu, Peace Photo Studio tidak menjamin ketersediaan file.</li>
+                </ul>
+
+                <h3>7. Perubahan Jadwal</h3>
+                <ul>
+                    <li>Perubahan jadwal hanya dapat dilakukan maksimal H-2.</li>
+                    <li>Jika mendadak, maka dianggap pembatalan dan DP hangus.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="terms-modal-footer">
+            <div class="terms-agreement">
+                <input type="checkbox" id="termsCheckbox" class="terms-checkbox">
+                <label for="termsCheckbox" class="terms-agreement-text">
+                    Dengan mencentang Syarat & Ketentuan (Aturan & Perjanjian Booking Photoshoot) Anda dianggap telah
+                    membaca dan menyetujui seluruh ketentuan di atas.
+                </label>
+            </div>
+            <div class="terms-modal-actions">
+                <button type="button" class="terms-btn terms-btn-cancel" id="termsCancelBtn">Batal</button>
+                <button type="button" class="terms-btn terms-btn-submit" id="termsSubmitBtn">Kirim Pemesanan</button>
+            </div>
+        </div>
+    </div>
 </div>
 @endsection
 
 @push('scripts')
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    // Gallery Images with Lazy Loading
-    const galleryImages = [
-        '{{ asset("images/prewed.jpg") }}',
-        '{{ asset("images/family.jpg") }}',
-        '{{ asset("images/bsc.jpg") }}',
-        '{{ asset("images/maternity.jpg") }}',
-        '{{ asset("images/wisuda.jpg") }}'
-    ];
-    
-    // PERFECT DYNAMIC BACKGROUND SYSTEM
+    // Package Background Configuration
     const packageBackgrounds = {
         'prewed1': {
             maxBackgrounds: 2,
-            availableBackgrounds: ['pure-white', 'prewed', 'family', 'maternity']
+            availableBackgrounds: ['prewed-1', 'prewed-2', 'prewed-3', 'prewed-4', 'prewed-5', 'prewed-6', 'prewed-7', 'prewed-8', 'prewed-9', 'prewed-10', 'prewed-11', 'prewed-12', 'prewed-13', 'prewed-14']
         },
         'prewed2': {
             maxBackgrounds: 3,
-            availableBackgrounds: ['pure-white', 'prewed', 'family', 'maternity', 'graduation', 'baby']
+            availableBackgrounds: ['prewed-1', 'prewed-2', 'prewed-3', 'prewed-4', 'prewed-5', 'prewed-6', 'prewed-7', 'prewed-8', 'prewed-9', 'prewed-10', 'prewed-11', 'prewed-12', 'prewed-13', 'prewed-14']
         }
     };
-    
-    // Advanced Gallery System with Performance Optimization
-    function createPerfectSeamlessGallery() {
-        const leftGallery = document.getElementById('leftGallery');
-        const rightGallery = document.getElementById('rightGallery');
-        
-        if (!leftGallery || !rightGallery) return;
-        
-        const viewportHeight = window.innerHeight;
-        const itemHeight = 72 + 12 + 16; // Optimized spacing
-        const itemsPerScreen = Math.ceil(viewportHeight / itemHeight);
-        const minCycles = Math.max(8, Math.ceil(itemsPerScreen / galleryImages.length) + 6);
-        
-        // Clear existing content
-        leftGallery.innerHTML = '';
-        rightGallery.innerHTML = '';
-        
-        // Create seamless loop for left gallery (scrolling up)
-        for (let cycle = 0; cycle < minCycles; cycle++) {
-            galleryImages.forEach((img, index) => {
-                const item = document.createElement('div');
-                item.className = 'gallery-item';
-                item.innerHTML = `<img src="${img}" alt="Gallery ${index + 1}" loading="lazy" decoding="async">`;
-                leftGallery.appendChild(item);
-            });
-        }
-        
-        // Create seamless loop for right gallery (scrolling down) - reversed
-        const reversedImages = [...galleryImages].reverse();
-        for (let cycle = 0; cycle < minCycles; cycle++) {
-            reversedImages.forEach((img, index) => {
-                const item = document.createElement('div');
-                item.className = 'gallery-item';
-                item.innerHTML = `<img src="${img}" alt="Gallery ${index + 1}" loading="lazy" decoding="async">`;
-                rightGallery.appendChild(item);
-            });
-        }
-        
-        // Set optimized animation durations
-        const singleCycleItems = galleryImages.length;
-        const baseSpeed = 4; // Smooth speed
-        const leftDuration = singleCycleItems * baseSpeed;
-        const rightDuration = singleCycleItems * baseSpeed * 1.25;
-        
-        leftGallery.style.setProperty('--scroll-duration', `${leftDuration}s`);
-        rightGallery.style.setProperty('--scroll-duration', `${rightDuration}s`);
-        
-        // Set heights for seamless loop
-        const singleCycleHeight = singleCycleItems * itemHeight;
-        const totalHeight = singleCycleHeight * minCycles;
-        
-        leftGallery.style.height = `${totalHeight}px`;
-        rightGallery.style.height = `${totalHeight}px`;
-    }
-    
-    // Initialize gallery with performance monitoring
-    createPerfectSeamlessGallery();
-    
-    // Advanced State Management
+
+    // State Management
     let selectedPackage = null;
     let selectedBackgrounds = [];
     let selectedExtras = [];
     let basePrice = 0;
     let isFormSubmitting = false;
     let maxBackgrounds = 0;
-    
-    // DOM Elements with Error Handling
+
+    // DOM Elements
     const packageCards = document.querySelectorAll('.package-card');
     const backgroundOptions = document.querySelectorAll('.background-option');
     const extraCheckboxes = document.querySelectorAll('.extra-checkbox');
@@ -1636,52 +1939,51 @@ document.addEventListener('DOMContentLoaded', function() {
     const packageNotice = document.getElementById('packageNotice');
     const backgroundSection = document.getElementById('backgroundSection');
     const backgroundCounter = document.getElementById('backgroundCounter');
-    
-    // PERFECT DYNAMIC BACKGROUND SYSTEM
+
+    // Terms Modal Elements
+    const termsModal = document.getElementById('termsModal');
+    const termsModalClose = document.getElementById('termsModalClose');
+    const termsCheckbox = document.getElementById('termsCheckbox');
+    const termsCancelBtn = document.getElementById('termsCancelBtn');
+    const termsSubmitBtn = document.getElementById('termsSubmitBtn');
+
+    // Background System
     function updateBackgroundAvailability(packageId) {
         const packageConfig = packageBackgrounds[packageId];
         if (!packageConfig) return;
-        
+
         maxBackgrounds = packageConfig.maxBackgrounds;
         const availableBackgrounds = packageConfig.availableBackgrounds;
-        
+
         // Enable background section
         backgroundSection.classList.remove('disabled');
         packageNotice.classList.add('hidden');
-        
+
         // Update all background options
         backgroundOptions.forEach(option => {
             const backgroundId = option.dataset.background;
-            
             if (availableBackgrounds.includes(backgroundId)) {
-                // Enable this background
                 option.classList.remove('disabled');
                 option.setAttribute('tabindex', '0');
                 option.setAttribute('aria-disabled', 'false');
             } else {
-                // Disable this background
                 option.classList.add('disabled');
                 option.classList.remove('selected');
                 option.setAttribute('tabindex', '-1');
                 option.setAttribute('aria-disabled', 'true');
-                
-                // Remove from selected if it was selected
                 selectedBackgrounds = selectedBackgrounds.filter(bg => bg.id !== backgroundId);
             }
         });
-        
+
         updateBackgroundCounter();
-        announceToScreenReader(`Paket ${selectedPackage.name} dipilih. Maksimal ${maxBackgrounds} background dapat dipilih.`);
     }
-    
+
     function updateBackgroundCounter() {
         const selectedCount = selectedBackgrounds.length;
         backgroundCounter.textContent = `${selectedCount}/${maxBackgrounds} dipilih`;
-        
+
         if (selectedCount >= maxBackgrounds) {
             backgroundCounter.classList.add('warning');
-            
-            // Disable unselected backgrounds when limit reached
             backgroundOptions.forEach(option => {
                 if (!option.classList.contains('selected') && !option.classList.contains('disabled')) {
                     option.style.opacity = '0.3';
@@ -1690,8 +1992,6 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         } else {
             backgroundCounter.classList.remove('warning');
-            
-            // Re-enable available backgrounds
             backgroundOptions.forEach(option => {
                 if (!option.classList.contains('disabled')) {
                     option.style.opacity = '';
@@ -1700,8 +2000,8 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         }
     }
-    
-    // Advanced Package Selection with Dynamic Backgrounds
+
+    // Package Selection
     packageCards.forEach((card, index) => {
         card.addEventListener('click', handlePackageSelection);
         card.addEventListener('keydown', (e) => {
@@ -1710,52 +2010,41 @@ document.addEventListener('DOMContentLoaded', function() {
                 handlePackageSelection.call(card);
             }
         });
-        
-        // Add entrance animation delay
-        card.style.animationDelay = `${0.2 + (index * 0.1)}s`;
     });
-    
+
     function handlePackageSelection() {
-        // Remove previous selections with smooth transition
+        // Remove previous selections
         packageCards.forEach(c => {
             c.classList.remove('selected');
             c.setAttribute('aria-selected', 'false');
         });
-        
-        // Add selection with animation
+
+        // Add selection
         this.classList.add('selected');
         this.setAttribute('aria-selected', 'true');
-        
+
         selectedPackage = {
             id: this.dataset.package,
             name: this.querySelector('.package-title').textContent,
             price: parseInt(this.dataset.price),
             maxBackgrounds: parseInt(this.dataset.backgrounds)
         };
-        
+
         basePrice = selectedPackage.price;
-        
+
         // Clear previous background selections
         selectedBackgrounds = [];
         backgroundOptions.forEach(option => {
             option.classList.remove('selected');
             option.setAttribute('aria-selected', 'false');
         });
-        
-        // Update background availability based on selected package
+
+        // Update background availability
         updateBackgroundAvailability(selectedPackage.id);
         updateTotalPrice();
-        
-        // Haptic feedback for mobile
-        if (navigator.vibrate) {
-            navigator.vibrate([50, 30, 50]);
-        }
-        
-        // Announce selection to screen readers
-        announceToScreenReader(`Selected ${selectedPackage.name} package for ${formatPrice(selectedPackage.price)}`);
     }
-    
-    // Advanced Background Selection with Package Validation
+
+    // Background Selection
     backgroundOptions.forEach((option, index) => {
         option.addEventListener('click', handleBackgroundSelection);
         option.addEventListener('keydown', (e) => {
@@ -1764,141 +2053,119 @@ document.addEventListener('DOMContentLoaded', function() {
                 handleBackgroundSelection.call(option);
             }
         });
-        
-        // Add entrance animation delay
-        option.style.animationDelay = `${0.4 + (index * 0.05)}s`;
     });
-    
+
     function handleBackgroundSelection() {
-        // Check if background is disabled
         if (this.classList.contains('disabled')) {
             showNotification('Background ini tidak tersedia untuk paket yang dipilih', 'error');
             return;
         }
-        
+
         const isSelected = this.classList.contains('selected');
         const backgroundId = this.dataset.background;
         const backgroundName = this.dataset.name;
-        
-        if (isSelected) {
-            // Remove selection
-            this.classList.remove('selected');
-            this.setAttribute('aria-selected', 'false');
-            selectedBackgrounds = selectedBackgrounds.filter(bg => bg.id !== backgroundId);
-            announceToScreenReader(`Removed ${backgroundName} background`);
-        } else {
-            // Check if we can add more backgrounds
-            if (selectedBackgrounds.length >= maxBackgrounds) {
-                showNotification(`Maksimal ${maxBackgrounds} background untuk paket ini`, 'warning');
-                return;
+
+        // Add selecting animation
+        this.classList.add('selecting');
+        setTimeout(() => {
+            this.classList.remove('selecting');
+
+            if (isSelected) {
+                // Remove selection with animation
+                this.classList.remove('selected');
+                this.setAttribute('aria-selected', 'false');
+                selectedBackgrounds = selectedBackgrounds.filter(bg => bg.id !== backgroundId);
+            } else {
+                // Check if we can add more backgrounds
+                if (selectedBackgrounds.length >= maxBackgrounds) {
+                    showNotification(`Maksimal ${maxBackgrounds} background untuk paket ini`, 'error');
+                    return;
+                }
+
+                // Add selection with animation
+                this.classList.add('selected');
+                this.setAttribute('aria-selected', 'true');
+                selectedBackgrounds.push({
+                    id: backgroundId,
+                    name: backgroundName
+                });
             }
-            
-            // Add selection
-            this.classList.add('selected');
-            this.setAttribute('aria-selected', 'true');
-            selectedBackgrounds.push({
-                id: backgroundId,
-                name: backgroundName
-            });
-            announceToScreenReader(`Selected ${backgroundName} background`);
-        }
-        
-        updateBackgroundCounter();
-        
-        // Haptic feedback
-        if (navigator.vibrate) {
-            navigator.vibrate(30);
-        }
+
+            updateBackgroundCounter();
+        }, 200);
     }
-    
-    // Advanced Extra Items Selection with Real-time Updates
+
+    // Extra Items Selection
     extraCheckboxes.forEach((checkbox, index) => {
         checkbox.addEventListener('change', handleExtraSelection);
-        
-        // Add entrance animation delay
-        checkbox.closest('.extra-item').style.animationDelay = `${0.6 + (index * 0.02)}s`;
     });
-    
+
     function handleExtraSelection() {
         const extraItem = {
             name: this.dataset.name,
             price: parseInt(this.dataset.price)
         };
-        
+
         if (this.checked) {
             selectedExtras.push(extraItem);
-            announceToScreenReader(`Added ${extraItem.name} for ${formatPrice(extraItem.price)}`);
         } else {
             selectedExtras = selectedExtras.filter(item => item.name !== extraItem.name);
-            announceToScreenReader(`Removed ${extraItem.name}`);
         }
-        
         updateTotalPrice();
-        
-        // Visual feedback
-        this.closest('.extra-item').style.transform = 'scale(1.02)';
-        setTimeout(() => {
-            this.closest('.extra-item').style.transform = '';
-        }, 150);
     }
-    
-    // Advanced Price Update with Animation
+
+    // Price Update
     function updateTotalPrice() {
         const extrasTotal = selectedExtras.reduce((sum, item) => sum + item.price, 0);
         const total = basePrice + extrasTotal;
-        
-        // Add updating animation
+
         totalPriceElement.classList.add('updating');
         setTimeout(() => {
             totalPriceElement.classList.remove('updating');
         }, 300);
-        
+
         totalPriceElement.textContent = `Total : ${formatPrice(total)}`;
         totalPriceElement.setAttribute('aria-label', `Total price: ${formatPrice(total)}`);
     }
-    
-    // Advanced Form Validation with Real-time Feedback
+
+    // Form Validation
     const formInputs = document.querySelectorAll('.form-input, .form-select, .notes-textarea');
     formInputs.forEach(input => {
         input.addEventListener('blur', validateField);
         input.addEventListener('input', clearFieldError);
     });
-    
+
     function validateField(e) {
         const field = e.target;
         const fieldName = field.name;
         const value = field.value.trim();
         const errorElement = document.getElementById(`${fieldName}-error`);
-        
         let errorMessage = '';
-        
+
         if (field.hasAttribute('required') && !value) {
             errorMessage = 'Field ini wajib diisi';
         } else if (fieldName === 'phone' && value && !isValidPhone(value)) {
             errorMessage = 'Nomor WhatsApp tidak valid';
-        } else if (fieldName === 'date' && value && new Date(value) < new Date().setHours(0,0,0,0)) {
+        } else if (fieldName === 'date' && value && new Date(value) < new Date().setHours(0, 0, 0, 0)) {
             errorMessage = 'Tanggal tidak boleh di masa lalu';
         }
-        
+
         if (errorMessage && errorElement) {
             showFieldError(field, errorMessage);
         } else if (errorElement) {
             clearFieldError({ target: field });
         }
     }
-    
+
     function showFieldError(field, message) {
         const errorElement = document.getElementById(`${field.name}-error`);
         if (errorElement) {
             errorElement.textContent = message;
-            errorElement.style.color = '#ef4444';
-            errorElement.style.fontSize = '0.75rem';
-            errorElement.style.marginTop = '0.25rem';
             field.style.borderColor = '#ef4444';
             field.setAttribute('aria-invalid', 'true');
         }
     }
-    
+
     function clearFieldError(e) {
         const field = e.target;
         const errorElement = document.getElementById(`${field.name}-error`);
@@ -1908,47 +2175,59 @@ document.addEventListener('DOMContentLoaded', function() {
             field.setAttribute('aria-invalid', 'false');
         }
     }
-    
-    // Advanced Form Submission with Loading States
-    bookingForm.addEventListener('submit', handleFormSubmission);
-    
-    async function handleFormSubmission(e) {
-        e.preventDefault();
-        
-        if (isFormSubmitting) return;
-        
-        // Validate package selection
-        if (!selectedPackage) {
-            showNotification('Silakan pilih paket terlebih dahulu', 'error');
-            packageCards[0].focus();
-            return;
+
+    // Terms Modal Functions
+    function showTermsModal() {
+        termsModal.classList.add('show');
+        document.body.style.overflow = 'hidden';
+        termsCheckbox.checked = false;
+        updateTermsSubmitButton();
+        termsModalClose.focus();
+    }
+
+    function hideTermsModal() {
+        termsModal.classList.remove('show');
+        document.body.style.overflow = '';
+        submitBtn.focus();
+    }
+
+    function updateTermsSubmitButton() {
+        if (termsCheckbox.checked) {
+            termsSubmitBtn.classList.add('enabled');
+            termsSubmitBtn.disabled = false;
+        } else {
+            termsSubmitBtn.classList.remove('enabled');
+            termsSubmitBtn.disabled = true;
         }
-        
-        // Validate background selection
-        if (selectedBackgrounds.length === 0) {
-            showNotification('Silakan pilih minimal 1 background', 'error');
-            backgroundSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            return;
+    }
+
+    // Terms Modal Event Listeners
+    termsCheckbox.addEventListener('change', updateTermsSubmitButton);
+    termsModalClose.addEventListener('click', hideTermsModal);
+    termsCancelBtn.addEventListener('click', hideTermsModal);
+    termsModal.addEventListener('click', (e) => {
+        if (e.target === termsModal) {
+            hideTermsModal();
         }
-        
-        // Validate form fields
-        let hasErrors = false;
-        formInputs.forEach(input => {
-            validateField({ target: input });
-            if (input.getAttribute('aria-invalid') === 'true') {
-                hasErrors = true;
-            }
-        });
-        
-        if (hasErrors) {
-            showNotification('Mohon perbaiki kesalahan pada form', 'error');
-            return;
+    });
+
+    // Escape key to close modal
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && termsModal.classList.contains('show')) {
+            hideTermsModal();
         }
+    });
+
+    // Terms Submit Button
+    termsSubmitBtn.addEventListener('click', async () => {
+        if (!termsCheckbox.checked) return;
+
+        hideTermsModal();
         
         // Start submission process
         isFormSubmitting = true;
         setSubmitButtonLoading(true);
-        
+
         try {
             await simulateFormSubmission();
             await sendWhatsAppMessage();
@@ -1961,37 +2240,89 @@ document.addEventListener('DOMContentLoaded', function() {
             isFormSubmitting = false;
             setSubmitButtonLoading(false);
         }
+    });
+
+    // Form Submission
+    bookingForm.addEventListener('submit', handleFormSubmission);
+
+    async function handleFormSubmission(e) {
+        e.preventDefault();
+        if (isFormSubmitting) return;
+
+        // Validate package selection
+        if (!selectedPackage) {
+            showNotification('Silakan pilih paket terlebih dahulu', 'error');
+            packageCards[0].focus();
+            return;
+        }
+
+        // Validate background selection
+        if (selectedBackgrounds.length === 0) {
+            showNotification('Silakan pilih minimal 1 background', 'error');
+            backgroundSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+        }
+
+        // Validate form fields
+        let hasErrors = false;
+        formInputs.forEach(input => {
+            validateField({ target: input });
+            if (input.getAttribute('aria-invalid') === 'true') {
+                hasErrors = true;
+            }
+        });
+
+        if (hasErrors) {
+            showNotification('Mohon perbaiki kesalahan pada form', 'error');
+            return;
+        }
+
+        // Show terms modal
+        showTermsModal();
     }
-    
+
     function setSubmitButtonLoading(loading) {
-        const btnText = submitBtn.querySelector('.btn-text');
-        
+        const btnContent = document.getElementById('btnContent');
+        const btnLoading = document.getElementById('btnLoading');
+
         if (loading) {
             submitBtn.classList.add('loading');
             submitBtn.disabled = true;
-            btnText.textContent = 'SENDING...';
             submitBtn.setAttribute('aria-busy', 'true');
+            
+            btnContent.style.opacity = '0';
+            btnContent.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                btnContent.style.display = 'none';
+                btnLoading.style.display = 'flex';
+                btnLoading.classList.add('show');
+            }, 150);
         } else {
             submitBtn.classList.remove('loading');
             submitBtn.disabled = false;
-            btnText.textContent = 'SUBMIT';
             submitBtn.setAttribute('aria-busy', 'false');
+            
+            btnLoading.classList.remove('show');
+            setTimeout(() => {
+                btnLoading.style.display = 'none';
+                btnContent.style.display = 'flex';
+                btnContent.style.opacity = '1';
+                btnContent.style.transform = 'scale(1)';
+            }, 150);
         }
     }
-    
+
     async function simulateFormSubmission() {
-        return new Promise(resolve => setTimeout(resolve, 2000));
+        return new Promise(resolve => setTimeout(resolve, 1500));
     }
-    
+
     async function sendWhatsAppMessage() {
         const formData = new FormData(bookingForm);
         const message = generateWhatsAppMessage(formData);
-        const whatsappUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
-        
-        // Open WhatsApp in new tab
+        const whatsappUrl = `https://wa.me/6285865826621?text=${encodeURIComponent(message)}`;
         window.open(whatsappUrl, '_blank');
     }
-    
+
     function generateWhatsAppMessage(formData) {
         const timeNames = {
             'sunrise': 'Sunrise (05:30 - 07:30)',
@@ -1999,48 +2330,47 @@ document.addEventListener('DOMContentLoaded', function() {
             'afternoon': 'Afternoon (15:00 - 17:00)',
             'golden-hour': 'Golden Hour (17:30 - 19:00)'
         };
-        
+
         const backgroundNames = selectedBackgrounds.map(bg => bg.name).join(', ') || 'Belum dipilih';
-        const extrasText = selectedExtras.length > 0 
-            ? selectedExtras.map(item => `• ${item.name} - ${formatPrice(item.price)}`).join('\n')
-            : 'Tidak ada';
-        
+        const extrasText = selectedExtras.length > 0
+            ? selectedExtras.map(item => `- ${item.name} – ${formatPrice(item.price)}`).join('\n')
+            : 'Tidak ada tambahan';
+
         const extrasTotal = selectedExtras.reduce((sum, item) => sum + item.price, 0);
         const totalPrice = basePrice + extrasTotal;
-        
-        return `🌹 *BOOKING PRE-WEDDING SESSION* 🌹
 
-👤 *Nama Kontak:* ${formData.get('contactName')}
-📱 *WhatsApp:* ${formData.get('phone')}
+        return `BOOKING PRE-WEDDING – PEACE PICTURE STUDIO
 
-📦 *Paket:* ${selectedPackage.name} - ${formatPrice(basePrice)}
-🎨 *Background:* ${backgroundNames} (${selectedBackgrounds.length}/${maxBackgrounds})
+Nama            : ${formData.get('contactName')}
+No. WhatsApp    : ${formData.get('phone')}
+Paket           : ${selectedPackage.name} – ${formatPrice(basePrice)}
+Background      : ${backgroundNames} (${selectedBackgrounds.length}/${maxBackgrounds})
+Tanggal         : ${formData.get('date')}
+Waktu           : ${timeNames[formData.get('time')]}
 
-📅 *Tanggal:* ${formData.get('date')}
-⏰ *Waktu:* ${timeNames[formData.get('time')]}
-
-✨ *Extra Items:*
+Tambahan Item:
 ${extrasText}
 
-💌 *Catatan Tambahan:*
+Catatan Tambahan:
 ${formData.get('notes') || 'Tidak ada'}
 
-💰 *Total Harga:* ${formatPrice(totalPrice)}
+Total Harga     : ${formatPrice(totalPrice)}
 
----
-Terima kasih telah memilih Peace Picture Studio! Kami akan segera menghubungi Anda untuk konfirmasi detail lebih lanjut. 💕`;
+Saya telah membaca dan menyetujui syarat & ketentuan dari Peace Picture Studio.
+
+--------------------------------------------------
+Terima kasih telah memilih Peace Picture Studio.
+Kami akan segera menghubungi Anda untuk konfirmasi lebih lanjut.`;
     }
-    
+
     function showSuccessMessage() {
         successMessage.classList.add('show');
         successMessage.focus();
-        announceToScreenReader('Booking berhasil dikirim! Kami akan menghubungi Anda segera.');
-        
         setTimeout(() => {
             successMessage.classList.remove('show');
         }, 8000);
     }
-    
+
     function resetForm() {
         setTimeout(() => {
             bookingForm.reset();
@@ -2055,56 +2385,41 @@ Terima kasih telah memilih Peace Picture Studio! Kami akan segera menghubungi An
                 o.style.pointerEvents = '';
             });
             extraCheckboxes.forEach(c => c.checked = false);
-            
             selectedPackage = null;
             selectedBackgrounds = [];
             selectedExtras = [];
             basePrice = 0;
             maxBackgrounds = 0;
-            
+
             // Reset background section
             backgroundSection.classList.add('disabled');
             packageNotice.classList.remove('hidden');
             backgroundCounter.textContent = '0/0 dipilih';
             backgroundCounter.classList.remove('warning');
-            
             updateTotalPrice();
         }, 3000);
     }
-    
+
     // Utility Functions
     function formatPrice(price) {
         return `RP.${price.toLocaleString('id-ID')}-`;
     }
-    
+
     function isValidPhone(phone) {
         return /^[0-9]{10,15}$/.test(phone.replace(/\D/g, ''));
     }
-    
-    function announceToScreenReader(message) {
-        const announcement = document.createElement('div');
-        announcement.setAttribute('aria-live', 'polite');
-        announcement.setAttribute('aria-atomic', 'true');
-        announcement.className = 'sr-only';
-        announcement.textContent = message;
-        document.body.appendChild(announcement);
-        
-        setTimeout(() => {
-            document.body.removeChild(announcement);
-        }, 1000);
-    }
-    
+
     function showNotification(message, type = 'info') {
         const notification = document.createElement('div');
         notification.className = `notification notification-${type}`;
         notification.textContent = message;
-        
+
         const bgColor = {
             'error': 'rgba(239, 68, 68, 0.9)',
             'warning': 'rgba(245, 158, 11, 0.9)',
-            'info': 'rgba(59, 130, 246, 0.9)'
+            'info': 'rgba(220, 38, 38, 0.9)'
         };
-        
+
         notification.style.cssText = `
             position: fixed;
             top: 2rem;
@@ -2115,146 +2430,47 @@ Terima kasih telah memilih Peace Picture Studio! Kami akan segera menghubungi An
             border-radius: 0.75rem;
             backdrop-filter: blur(10px);
             z-index: 1000;
-            animation: slideInRight 0.3s ease-out;
             font-weight: 500;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            animation: slideInRight 0.3s ease-out;
         `;
-        
+
         document.body.appendChild(notification);
-        
+
         setTimeout(() => {
             notification.style.animation = 'slideOutRight 0.3s ease-in forwards';
             setTimeout(() => {
-                document.body.removeChild(notification);
+                if (document.body.contains(notification)) {
+                    document.body.removeChild(notification);
+                }
             }, 300);
         }, 4000);
     }
-    
-    // Advanced Keyboard Navigation
-    document.addEventListener('keydown', handleKeyboardNavigation);
-    
-    function handleKeyboardNavigation(e) {
-        if (e.target.matches('input, textarea, select')) return;
-        
-        switch(e.key) {
-            case '1':
-                if (packageCards[0]) {
-                    packageCards[0].click();
-                    packageCards[0].focus();
-                }
-                break;
-            case '2':
-                if (packageCards[1]) {
-                    packageCards[1].click();
-                    packageCards[1].focus();
-                }
-                break;
-            case 'Escape':
-                if (document.activeElement) {
-                    document.activeElement.blur();
-                }
-                break;
-        }
-    }
-    
+
     // Set minimum date to today
     const today = new Date().toISOString().split('T')[0];
     const dateInput = document.getElementById('date');
     if (dateInput) {
         dateInput.setAttribute('min', today);
     }
-    
-    // Advanced Performance Optimizations
-    function optimizePerformance() {
-        const isMobile = window.innerWidth < 1280;
-        const galleries = document.querySelectorAll('.gallery-scroll');
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        
-        if (isMobile || prefersReducedMotion) {
-            galleries.forEach(gallery => {
-                gallery.style.animationPlayState = 'paused';
-            });
-        } else {
-            galleries.forEach(gallery => {
-                gallery.style.animationPlayState = 'running';
-            });
-        }
-    }
-    
-    // Intersection Observer for Performance
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.willChange = 'transform, opacity';
-                } else {
-                    entry.target.style.willChange = 'auto';
-                }
-            });
-        }, { threshold: 0.1 });
-        
-        // Observe animated elements
-        [...packageCards, ...backgroundOptions, ...extraCheckboxes].forEach(el => {
-            observer.observe(el);
-        });
-    }
-    
-    // Responsive optimizations
-    optimizePerformance();
-    window.addEventListener('resize', debounce(() => {
-        optimizePerformance();
-        setTimeout(createPerfectSeamlessGallery, 100);
-    }, 250));
-    
-    // Debounce utility
-    function debounce(func, wait) {
-        let timeout;
-        return function executedFunction(...args) {
-            const later = () => {
-                clearTimeout(timeout);
-                func(...args);
-            };
-            clearTimeout(timeout);
-            timeout = setTimeout(later, wait);
-        };
-    }
-    
-    // Initialize everything
+
+    // Initialize
     updateTotalPrice();
-    
-    // Add CSS for notifications and screen reader support
-    const style = document.createElement('style');
-    style.textContent = `
-        @keyframes slideInRight {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-        
-        @keyframes slideOutRight {
-            from { transform: translateX(0); opacity: 1; }
-            to { transform: translateX(100%); opacity: 0; }
-        }
-        
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-        
-        .error-message {
-            display: block;
-            min-height: 1rem;
-        }
-    `;
-    document.head.appendChild(style);
-    
-    console.log('🎉 Perfect Dynamic Background System Initialized Successfully!');
+    console.log('✨ Deep Red Pre-Wedding System Initialized Successfully!');
 });
+
+// Add CSS animations for notifications
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideInRight {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOutRight {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
 </script>
 @endpush
